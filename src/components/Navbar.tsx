@@ -1,4 +1,4 @@
-import { useEffect, useState, type MouseEvent } from 'react';
+import { memo, type MouseEvent, type RefObject } from 'react';
 import { smoothScrollToSection } from '../hooks/useMotion';
 import { GITHUB_RELEASES_URL } from '../services/githubSync';
 import type { SyncState } from '../types/release';
@@ -8,8 +8,9 @@ import { SocialIcon } from './SocialIcon';
 interface NavbarProps {
   syncState: SyncState;
   onRefresh: () => void;
-  scrollProgress: number;
   activeSection: string;
+  progressBarRef: RefObject<HTMLDivElement | null>;
+  headerRef: RefObject<HTMLElement | null>;
 }
 
 const NAV_ITEMS = [
@@ -19,21 +20,13 @@ const NAV_ITEMS = [
   { id: 'faq', label: 'Hỏi đáp' },
 ] as const;
 
-export function Navbar({
+export const Navbar = memo(function Navbar({
   syncState,
   onRefresh,
-  scrollProgress,
   activeSection,
+  progressBarRef,
+  headerRef,
 }: NavbarProps) {
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
   const handleNavClick = (id: string) => (e: MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     smoothScrollToSection(id);
@@ -52,7 +45,7 @@ export function Navbar({
       : 'azur-status-dot--muted';
 
   return (
-    <header className={`azur-nav ${scrolled ? 'azur-nav--scrolled' : ''}`}>
+    <header ref={headerRef} className="azur-nav">
       <div className="azur-container azur-nav-inner">
         <a
           href="#top"
@@ -64,6 +57,7 @@ export function Navbar({
             src="./assets/brand/logo-wordmark.png"
             alt="Azur Promilia"
             className="azur-brand-logo"
+            decoding="async"
           />
           <span className="azur-brand-meta">
             <span>Việt Hóa</span>
@@ -120,11 +114,12 @@ export function Navbar({
           <div className="azur-nav-sync-scan" />
         ) : (
           <div
+            ref={progressBarRef}
             className="azur-nav-progress-bar"
-            style={{ transform: `scaleX(${scrollProgress})` }}
+            style={{ transform: 'scaleX(0)' }}
           />
         )}
       </div>
     </header>
   );
-}
+});

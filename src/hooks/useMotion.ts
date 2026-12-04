@@ -1,9 +1,115 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
 
 /**
- * Tracks whether the user prefers reduced motion so canvas/WebGL/parallax effects
- * degrade gracefully without disabling core functionality.
+ * Detects constrained hardware (<= 4 CPU cores, <= 4 GB RAM, Save-Data / 2G-3G,
+ * or prefers-reduced-motion) so weak phones & integrated-GPU PCs automatically
+ * run on the zero-jank 'lite' path.
  */
+interface NavigatorPerfHints extends Navigator {
+  deviceMemory?: number;
+  connection?: {
+    saveData?: boolean;
+    effectiveType?: string;
+  };
+}
+
+let cachedLowEnd: boolean | null = null;
+const perfListeners = new Set<(lite: boolean) => void>();
+
+export function detectLowEndHardware(): boolean {
+  if (typeof window === 'undefined') return false;
+  if (
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    return true;
+  }
+  const nav = window.navigator as NavigatorPerfHints | undefined;
+  if (!nav) return false;
+  if (nav.connection?.saveData) return true;
+  const eff = nav.connection?.effectiveType;
+  if (eff === 'slow-2g' || eff === '2g' || eff === '3g') return true;
+  if (typeof nav.deviceMemory === 'number' && nav.deviceMemory <= 4) return true;
+  if (typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency <= 4) return true;
+  return false;
+}
+
+function applyPerfDataset(lite: boolean): void {
+  if (typeof document !== 'undefined') {
+    document.documentElement.dataset.perf = lite ? 'lite' : 'full';
+  }
+}
+
+export function isLitePerfMode(): boolean {
+  if (cachedLowEnd === null) {
+    cachedLowEnd = detectLowEndHardware();
+    applyPerfDataset(cachedLowEnd);
+  }
+  return cachedLowEnd;
+}
+
+function promoteToLiteMode(): void {
+  if (cachedLowEnd === true) return;
+  cachedLowEnd = true;
+  applyPerfDataset(true);
+  for (const fn of perfListeners) fn(true);
+}
+
+// One-time lightweight FPS watchdog: if the device struggles (< 36 fps average
+// over 24 active frames), automatically switch to lite GPU mode for the session.
+let watchdogStarted = false;
+function startFpsWatchdog(): void {
+  if (watchdogStarted || typeof window === 'undefined' || isLitePerfMode()) return;
+  watchdogStarted = true;
+
+  let samples = 0;
+  let slowFrames = 0;
+  let last = performance.now();
+
+  const probe = (now: number) => {
+    if (cachedLowEnd) return;
+    const dt = now - last;
+    last = now;
+    if (document.visibilityState === 'visible' && dt > 4 && dt < 220) {
+      samples += 1;
+      if (dt > 28) slowFrames += 1;
+      if (samples >= 24) {
+        if (slowFrames >= 9) promoteToLiteMode();
+        return;
+      }
+    }
+    window.requestAnimationFrame(probe);
+  };
+
+  window.requestAnimationFrame(probe);
+}
+
+export function useLitePerfMode(): boolean {
+  const [lite, setLite] = useState(() => isLitePerfMode());
+
+  useEffect(() => {
+    startFpsWatchdog();
+    const onChange = (next: boolean) => setLite(next);
+    perfListeners.add(onChange);
+
+    let media: MediaQueryList | null = null;
+    const onMotionChange = () => {
+      if (media?.matches) promoteToLiteMode();
+    };
+    if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+      media = window.matchMedia('(prefers-reduced-motion: reduce)');
+      media.addEventListener('change', onMotionChange);
+    }
+
+    return () => {
+      perfListeners.delete(onChange);
+      media?.removeEventListener('change', onMotionChange);
+    };
+  }, []);
+
+  return lite;
+}
+
 export function usePrefersReducedMotion(): boolean {
   const [reduced, setReduced] = useState(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
@@ -21,10 +127,7 @@ export function usePrefersReducedMotion(): boolean {
   return reduced;
 }
 
-/**
- * Custom smooth scroll to a section id with quartic ease-out easing and sticky navbar offset.
- * Cancels immediately if user scrolls, touches, or presses a key mid-flight.
- */
+/* ==================== SMOOTH SECTION JUMP ==================== */
 let activeScrollCancel: (() => void) | null = null;
 
 export function smoothScrollToSection(id: string): void {
@@ -42,11 +145,7 @@ export function smoothScrollToSection(id: string): void {
     return Math.max(0, el.getBoundingClientRect().top + window.scrollY - navOffset);
   })();
 
-  const reduced =
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (reduced) {
+  if (isLitePerfMode()) {
     window.scrollTo(0, targetY);
     return;
   }
@@ -55,7 +154,7 @@ export function smoothScrollToSection(id: string): void {
   const distance = targetY - startY;
   if (Math.abs(distance) < 4) return;
 
-  const duration = Math.min(860, Math.max(400, Math.abs(distance) * 0.4));
+  const duration = Math.min(680, Math.max(320, Math.abs(distance) * 0.34));
   const startTime = performance.now();
   let rafId = 0;
 
@@ -87,18 +186,14 @@ export function smoothScrollToSection(id: string): void {
   rafId = window.requestAnimationFrame(step);
 }
 
-/**
- * Triggers a one-shot visibility flag when a section scrolls into view.
- * Uses a low threshold (<= 0.06) and immediate reduced-motion fallback so
- * tall sections on small mobile screens can never stay invisible.
- */
+/* ==================== SCROLL REVEAL ==================== */
 export function useScrollReveal<T extends HTMLElement>(threshold = 0.04) {
-  const reducedMotion = usePrefersReducedMotion();
+  const lite = useLitePerfMode();
   const ref = useRef<T | null>(null);
-  const [visible, setVisible] = useState(reducedMotion);
+  const [visible, setVisible] = useState(lite);
 
   useEffect(() => {
-    if (reducedMotion) {
+    if (lite) {
       setVisible(true);
       return;
     }
@@ -120,27 +215,27 @@ export function useScrollReveal<T extends HTMLElement>(threshold = 0.04) {
           }
         }
       },
-      { threshold: Math.min(0.06, threshold), rootMargin: '0px 0px -12px 0px' }
+      { threshold: Math.min(0.06, threshold), rootMargin: '80px 0px -8px 0px' }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [threshold, visible, reducedMotion]);
+  }, [threshold, visible, lite]);
 
   return { ref, visible };
 }
 
-/* ==================== SINGLE COALESCED rAF SCROLL COORDINATOR ==================== */
-
+/* ==================== ZERO-RERENDER COALESCED SCROLL COORDINATOR ==================== */
 interface ParallaxTarget {
   el: HTMLElement;
+  onlyReadingProgress: boolean;
   onProgress?: (readingP: number) => void;
 }
 
 interface ScrollSnapshot {
   scrollY: number;
   innerHeight: number;
-  scrollHeight: number;
+  maxScroll: number;
 }
 
 type MetricsSubscriber = (snap: ScrollSnapshot) => void;
@@ -149,47 +244,71 @@ const parallaxTargets = new Set<ParallaxTarget>();
 const metricsSubscribers = new Set<MetricsSubscriber>();
 let coordinatorRaf = 0;
 let coordinatorBound = false;
+let cachedScrollHeight = 1;
+let cachedInnerHeight = 1;
+let layoutDirty = true;
+
+function markLayoutDirty() {
+  layoutDirty = true;
+  scheduleCoordinator();
+}
 
 function runCoalescedFrame() {
   coordinatorRaf = 0;
   if (typeof window === 'undefined') return;
 
-  // PASS 1 — READ ALL GEOMETRY ONCE
-  const vh = window.innerHeight || 1;
+  if (layoutDirty) {
+    cachedInnerHeight = window.innerHeight || 1;
+    cachedScrollHeight = document.documentElement.scrollHeight || cachedInnerHeight;
+    layoutDirty = false;
+  }
+
+  const vh = cachedInnerHeight;
   const scrollY = window.scrollY;
-  const scrollHeight = document.documentElement.scrollHeight || vh;
+  const maxScroll = Math.max(1, cachedScrollHeight - vh);
+  const skipBgParallax = isLitePerfMode() || window.innerWidth <= 780;
 
   const measured: Array<{
     target: ParallaxTarget;
-    clamped: number;
     shift: number;
     readingP: number;
+    writeParallax: boolean;
   }> = [];
 
   for (const target of parallaxTargets) {
+    if (skipBgParallax && !target.onlyReadingProgress) continue;
     const rect = target.el.getBoundingClientRect();
+    // Skip off-screen elements completely
+    if (rect.bottom < -120 || rect.top > vh + 120) continue;
+
     const total = vh + rect.height;
-    const raw = total > 0 ? (vh - rect.top) / total : 0;
-    const clamped = Math.min(1, Math.max(0, raw));
+    const clamped = total > 0 ? Math.min(1, Math.max(0, (vh - rect.top) / total)) : 0;
     const shift = (clamped - 0.5) * 2;
     const readingP = Math.min(
       1,
       Math.max(0, (vh * 0.62 - rect.top) / Math.max(1, rect.height * 0.78))
     );
-    measured.push({ target, clamped, shift, readingP });
+    measured.push({
+      target,
+      shift,
+      readingP,
+      writeParallax: !skipBgParallax && !target.onlyReadingProgress,
+    });
   }
 
-  // PASS 2 — WRITE CSS CUSTOM PROPERTIES & NOTIFY SUBSCRIBERS
   for (let i = 0; i < measured.length; i++) {
     const item = measured[i];
     const style = item.target.el.style;
-    style.setProperty('--sec-p', item.clamped.toFixed(4));
-    style.setProperty('--sec-shift', item.shift.toFixed(4));
-    style.setProperty('--sec-read', item.readingP.toFixed(4));
-    item.target.onProgress?.(item.readingP);
+    if (item.writeParallax) {
+      style.setProperty('--sec-shift', item.shift.toFixed(3));
+    }
+    if (item.target.onlyReadingProgress) {
+      style.setProperty('--sec-read', item.readingP.toFixed(3));
+      item.target.onProgress?.(item.readingP);
+    }
   }
 
-  const snap: ScrollSnapshot = { scrollY, innerHeight: vh, scrollHeight };
+  const snap: ScrollSnapshot = { scrollY, innerHeight: vh, maxScroll };
   for (const sub of metricsSubscribers) {
     sub(snap);
   }
@@ -201,11 +320,21 @@ function scheduleCoordinator() {
   }
 }
 
+let bodyResizeObserver: ResizeObserver | null = null;
+
 function ensureCoordinatorBound() {
   if (coordinatorBound || typeof window === 'undefined') return;
   coordinatorBound = true;
+  layoutDirty = true;
   window.addEventListener('scroll', scheduleCoordinator, { passive: true });
-  window.addEventListener('resize', scheduleCoordinator, { passive: true });
+  window.addEventListener('resize', markLayoutDirty, { passive: true });
+  if (typeof ResizeObserver !== 'undefined' && document.body) {
+    bodyResizeObserver = new ResizeObserver(() => {
+      layoutDirty = true;
+      scheduleCoordinator();
+    });
+    bodyResizeObserver.observe(document.body);
+  }
 }
 
 function maybeUnbindCoordinator() {
@@ -221,7 +350,9 @@ function maybeUnbindCoordinator() {
       coordinatorRaf = 0;
     }
     window.removeEventListener('scroll', scheduleCoordinator);
-    window.removeEventListener('resize', scheduleCoordinator);
+    window.removeEventListener('resize', markLayoutDirty);
+    bodyResizeObserver?.disconnect();
+    bodyResizeObserver = null;
   }
 }
 
@@ -230,25 +361,24 @@ export function useSectionParallax(
   onProgress?: (progress: number) => void,
   resetKey?: string | number
 ): void {
-  const reducedMotion = usePrefersReducedMotion();
+  const lite = useLitePerfMode();
   const callbackRef = useRef(onProgress);
   callbackRef.current = onProgress;
+  const hasReadingCallback = Boolean(onProgress);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
 
-    if (reducedMotion) {
-      el.style.setProperty('--sec-p', '0.5');
+    if (lite && !hasReadingCallback) {
       el.style.setProperty('--sec-shift', '0');
-      el.style.setProperty('--sec-read', '1');
-      callbackRef.current?.(1);
       return;
     }
 
     const record: ParallaxTarget = {
       el,
-      onProgress: (p) => callbackRef.current?.(p),
+      onlyReadingProgress: hasReadingCallback,
+      onProgress: hasReadingCallback ? (p) => callbackRef.current?.(p) : undefined,
     };
     parallaxTargets.add(record);
     ensureCoordinatorBound();
@@ -258,29 +388,81 @@ export function useSectionParallax(
       parallaxTargets.delete(record);
       maybeUnbindCoordinator();
     };
-  }, [ref, reducedMotion, resetKey]);
+  }, [ref, lite, hasReadingCallback, resetKey]);
 }
 
-export function useScrollMetrics(sectionIds: readonly string[]) {
-  const [progress, setProgress] = useState(0);
+/**
+ * Tracks active section ID and updates the Navbar scroll progress bar + scrolled class
+ * directly via DOM refs — ZERO React re-renders during continuous scrolling!
+ */
+export function useScrollMetrics(
+  sectionIds: readonly string[],
+  progressBarRef: RefObject<HTMLDivElement | null>,
+  navHeaderRef: RefObject<HTMLElement | null>
+) {
   const [activeId, setActiveId] = useState(sectionIds[0] ?? 'top');
   const idsRef = useRef(sectionIds);
   idsRef.current = sectionIds;
 
   useEffect(() => {
-    const subscriber: MetricsSubscriber = ({ scrollY, innerHeight, scrollHeight }) => {
-      const maxScroll = Math.max(1, scrollHeight - innerHeight);
-      const nextProgress = Math.min(1, Math.max(0, scrollY / maxScroll));
-      setProgress((prev) => (Math.abs(prev - nextProgress) > 0.004 ? nextProgress : prev));
+    let sectionOffsets: Array<{ id: string; top: number }> = [];
+    let offsetsDirty = true;
+    let lastScrolledClass = false;
+
+    const recomputeOffsets = () => {
+      const sy = window.scrollY;
+      sectionOffsets = [];
+      for (const id of idsRef.current) {
+        if (id === 'top') {
+          sectionOffsets.push({ id: 'top', top: 0 });
+          continue;
+        }
+        const el = document.getElementById(id);
+        if (el) {
+          sectionOffsets.push({ id, top: el.getBoundingClientRect().top + sy });
+        }
+      }
+      offsetsDirty = false;
+    };
+
+    const onResize = () => {
+      offsetsDirty = true;
+    };
+    window.addEventListener('resize', onResize, { passive: true });
+
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined' && document.body) {
+      ro = new ResizeObserver(() => {
+        offsetsDirty = true;
+      });
+      ro.observe(document.body);
+    }
+
+    const subscriber: MetricsSubscriber = ({ scrollY, innerHeight, maxScroll }) => {
+      if (offsetsDirty || sectionOffsets.length === 0) {
+        recomputeOffsets();
+      }
+
+      // Direct GPU transform write on progress bar — 0 React re-renders!
+      const bar = progressBarRef.current;
+      if (bar) {
+        const p = Math.min(1, Math.max(0, scrollY / maxScroll));
+        bar.style.transform = `scaleX(${p.toFixed(4)})`;
+      }
+
+      // Direct class toggle on header — 0 React re-renders!
+      const nav = navHeaderRef.current;
+      const isScrolled = scrollY > 24;
+      if (nav && isScrolled !== lastScrolledClass) {
+        lastScrolledClass = isScrolled;
+        nav.classList.toggle('azur-nav--scrolled', isScrolled);
+      }
 
       const threshold = scrollY + innerHeight * 0.34;
       let current = idsRef.current[0] ?? 'top';
-      for (const id of idsRef.current) {
-        const el = document.getElementById(id);
-        if (!el) continue;
-        const top = el.getBoundingClientRect().top + scrollY;
-        if (top <= threshold) {
-          current = id;
+      for (let i = 0; i < sectionOffsets.length; i++) {
+        if (sectionOffsets[i].top <= threshold) {
+          current = sectionOffsets[i].id;
         }
       }
       setActiveId((prev) => (prev === current ? prev : current));
@@ -291,43 +473,12 @@ export function useScrollMetrics(sectionIds: readonly string[]) {
     scheduleCoordinator();
 
     return () => {
+      window.removeEventListener('resize', onResize);
+      ro?.disconnect();
       metricsSubscribers.delete(subscriber);
       maybeUnbindCoordinator();
     };
-  }, []);
+  }, [progressBarRef, navHeaderRef]);
 
-  return { progress, activeId };
-}
-
-export function useCountUp(target: number, enabled: boolean, durationMs = 950): number {
-  const reducedMotion = usePrefersReducedMotion();
-  const [value, setValue] = useState(0);
-
-  useEffect(() => {
-    if (!enabled || target <= 0) {
-      setValue(target > 0 ? target : 0);
-      return;
-    }
-    if (reducedMotion) {
-      setValue(target);
-      return;
-    }
-
-    let rafId = 0;
-    const start = performance.now();
-    const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / durationMs);
-      const eased = 1 - Math.pow(1 - t, 3);
-      setValue(Math.round(target * eased));
-      if (t < 1) {
-        rafId = window.requestAnimationFrame(tick);
-      }
-    };
-    rafId = window.requestAnimationFrame(tick);
-    return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-    };
-  }, [target, enabled, durationMs, reducedMotion]);
-
-  return value;
+  return activeId;
 }

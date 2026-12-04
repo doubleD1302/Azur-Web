@@ -1,10 +1,10 @@
-import { useCallback, useRef, useState } from 'react';
+import { memo, useCallback, useRef, useState } from 'react';
 import { ANDROID_GUIDE_STEPS, COMMON_TROUBLES, OEM_NOTES } from '../data/content';
 import { useScrollReveal, useSectionParallax } from '../hooks/useMotion';
 import { GameIcon } from './GameIcon';
 import { SafeText } from './SafeText';
 
-export function GuideSection() {
+export const GuideSection = memo(function GuideSection() {
   const { ref, visible } = useScrollReveal<HTMLElement>(0.04);
   const timelineRef = useRef<HTMLOListElement | null>(null);
   const [activeStepIdx, setActiveStepIdx] = useState(0);
@@ -154,4 +154,4 @@ export function GuideSection() {
       </div>
     </section>
   );
-}
+});

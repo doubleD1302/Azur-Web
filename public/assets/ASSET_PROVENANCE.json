@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-04T15:32:22.085237+07:00",
+  "generated_at": "2026-12-04T16:30:07.634441+07:00",
   "game": "Azur Promilia (JP)",
-  "total_asset_bytes": 1552799,
+  "total_asset_bytes": 1112271,
   "count": 55,
   "assets": [
     {
@@ -11,14 +11,14 @@
       "bundle": "345495",
       "bundle_sha256": "d5d822fbf5e65ec00786467d95b082e1061e6b4fdbbe08ab061a90901b2811a5",
       "object_id": -374800259760922134,
-      "transform": "crop(0,0,1440,810) starry sky -> RGB WebP (q=88)",
+      "transform": "crop(0,0,1440,810) -> resize(1280x720) RGB WebP (q=80)",
       "output": "public/assets/art/hero-keyart.webp",
       "size_px": [
-        1440,
-        810
+        1280,
+        720
       ],
-      "bytes": 106624,
-      "output_sha256": "4fd5cc06a1ccc778a1f6b765348b5f85b74593d6f2d0f2f47d653c7995c7f5f8"
+      "bytes": 55190,
+      "output_sha256": "fc423a0cbeb9ed546a35cf15a6c128fae30fc23fb6e5a0aaef4033c5b886332f"
     },
     {
       "kind": "unity_decoded_hero_splash",
@@ -26,14 +26,14 @@
       "bundle": "346780",
       "bundle_sha256": "03eeeaf5ee9332a6c12577463f4faf4103ef458a12cdc40d4faa8eb0f4d59c58",
       "object_id": 9032684485734482101,
-      "transform": "trim_alpha -> resize(1080x794) RGBA WebP (q=90)",
+      "transform": "trim_alpha -> resize(820x603) RGBA WebP (q=86)",
       "output": "public/assets/art/hero-focal.webp",
       "size_px": [
-        1080,
-        794
+        820,
+        603
       ],
-      "bytes": 198676,
-      "output_sha256": "f6f8f25bccf8e2613007a948b762b2078900d20533f27d2918449b563f0f9690"
+      "bytes": 111080,
+      "output_sha256": "ce53b7fab2e0ea0ca4e4b5c7795aa20da13449804c936a4b9c0d945c1bf67885"
     },
     {
       "kind": "unity_decoded_art",
@@ -41,14 +41,14 @@
       "bundle": "347951",
       "bundle_sha256": "ea02b1aed1f250db63aa160aa9b72829310ff0e58ef3220ec6f63e1485a94ada",
       "object_id": -7521725482135935717,
-      "transform": "crop(340,0,1520,736) centered focal framing -> RGB WebP (q=90)",
+      "transform": "crop(340,0,1518,736) -> resize(960x600) RGB WebP (q=85)",
       "output": "public/assets/art/stage-apk.webp",
       "size_px": [
-        1180,
-        736
+        960,
+        600
       ],
-      "bytes": 120832,
-      "output_sha256": "154b63bb0f7d339acb91f6e2ce9abdfba9cdc42e6645dd82a9ab6f07676956c2"
+      "bytes": 63402,
+      "output_sha256": "82480015d21a2cf403273bfbbf74895e6ee43b1d955b435ca50f3d9c2180cb1f"
     },
     {
       "kind": "unity_decoded_art",
@@ -56,14 +56,14 @@
       "bundle": "347952",
       "bundle_sha256": "48a100c94caf5600617b34b6c3523829780f0d60330456d246c2c80ee0540987",
       "object_id": 5523169232406606702,
-      "transform": "Texture2D -> RGB WebP (q=86)",
+      "transform": "Texture2D -> resize(1280x460) RGB WebP (q=80)",
       "output": "public/assets/art/changelog-panorama.webp",
       "size_px": [
-        2048,
-        736
+        1280,
+        460
       ],
-      "bytes": 81974,
-      "output_sha256": "668a1dc0e83654adceda01de49b6f63611213bd398103d079af876b111f7ef55"
+      "bytes": 31378,
+      "output_sha256": "3873cfa8f7be80ce069a109388b9996eba9d84a9a828e4e1fc93240b1bf91e44"
     },
     {
       "kind": "unity_decoded_art",
@@ -71,14 +71,14 @@
       "bundle": "345494",
       "bundle_sha256": "7e381d2f336d1ff6e956886ee7ed43c6a97a9f38ab7e84854169120db4de9cc7",
       "object_id": 5666581397646941228,
-      "transform": "Texture2D -> RGB WebP (q=86)",
+      "transform": "Texture2D -> resize(1280x720) RGB WebP (q=78)",
       "output": "public/assets/art/footer-panorama.webp",
       "size_px": [
-        2048,
-        1152
+        1280,
+        720
       ],
-      "bytes": 303092,
-      "output_sha256": "654142264fe9fc024c15bc0f5c6c0063b11da26f732864ca562d9a8f247295b4"
+      "bytes": 109620,
+      "output_sha256": "7bbed5ccb95e6d683ce1e81ef6db90a88515052bdad5f3b7e0d5b14f6497e725"
     },
     {
       "kind": "brand_logo",

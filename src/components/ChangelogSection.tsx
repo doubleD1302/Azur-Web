@@ -1,23 +1,18 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { useScrollReveal, useSectionParallax } from '../hooks/useMotion';
 import {
   formatViDate,
   GITHUB_RELEASES_URL,
-  GITHUB_REPO_URL,
   parseNoteBlocks,
 } from '../services/githubSync';
 import type { SyncState } from '../types/release';
 import { SafeText } from './SafeText';
-import { SocialIcon } from './SocialIcon';
+import { DEV_SUPPORT_FB_URL, SocialIcon, TRANSLATOR_FB_URL } from './SocialIcon';
 
 interface ChangelogSectionProps {
   syncState: SyncState;
 }
 
-/**
- * Translates developer-oriented GitHub release notes into plain, friendly Vietnamese
- * so everyday players aren't hit with internal Unity/build terms.
- */
 function humanizeText(raw: string): string {
   let s = raw;
   s = s.replace(/Android Local ADB Launcher đồng bộ PC/gi, 'Bản cập nhật ứng dụng Việt hóa');
@@ -27,24 +22,38 @@ function humanizeText(raw: string): string {
   s = s.replace(/\(`?sdf_a00`?\/`?sdf_b00`?\)/gi, '');
   s = s.replace(/xử lý đồng nhất bảng sdf_a00\/sdf_b00 không trộn font,?\s*/gi, '');
   s = s.replace(/\(thêm[^)]*page[A-Za-z]+[^)]*\)/gi, '(căn chỉnh gọn đẹp, không tràn chữ)');
-  s = s.replace(/Bổ sung đủ\s+(\d+)\s*prefab bố cục( giao diện| UI)?/gi, 'Căn chỉnh đầy đủ $1 khung giao diện trong game');
+  s = s.replace(
+    /Bổ sung đủ\s+(\d+)\s*prefab bố cục( giao diện| UI)?/gi,
+    'Căn chỉnh đầy đủ $1 khung giao diện trong game'
+  );
   s = s.replace(/\b(\d+)\s*prefab bố cục( giao diện| UI)?/gi, 'căn chỉnh $1 khung giao diện trong game');
   s = s.replace(/Tối ưu gói `?\.\w+`? in-place giảm dung lượng APK xuống/gi, 'Thu gọn dung lượng bộ cài chỉ còn');
   s = s.replace(/Tối ưu gói \.\w+ in-place nhẹ gọn hơn/gi, 'Thu gọn dung lượng bộ cài nhẹ hơn');
   s = s.replace(/\bMiB\b/g, 'MB');
-  s = s.replace(/chuỗi dịch\s*\((\d[\d.]*)\s*dòng thoại 130%\)/gi, 'dòng dịch Tiếng Việt ($1 câu thoại cốt truyện cỡ chữ rõ dễ đọc)');
+  s = s.replace(
+    /chuỗi dịch\s*\((\d[\d.]*)\s*dòng thoại 130%\)/gi,
+    'dòng dịch Tiếng Việt ($1 câu thoại cốt truyện cỡ chữ rõ dễ đọc)'
+  );
   s = s.replace(/chuỗi dịch\s*\(thoại 130%\)/gi, 'dòng dịch Tiếng Việt (cỡ chữ thoại rõ dễ đọc)');
   s = s.replace(/\d[\d./]*\s*chữ tĩnh UI/gi, 'toàn bộ chữ trên menu giao diện');
   s = s.replace(/4 bộ font UVN Vân( đồng nhất| chuẩn Android)?/gi, 'phông chữ Tiếng Việt đồng bộ');
-  s = s.replace(/hỗ trợ cài\s*&\s*khôi phục gốc \d+ tệp đảo ngược 2 chiều/gi, 'hỗ trợ cài đặt và quay về bản tiếng Nhật gốc an toàn');
-  s = s.replace(/hỗ trợ( cài( đặt)?\s*(và|&)\s*)?khôi phục( bản)? gốc( \d+ tệp)?( đảo ngược)? 2 chiều an toàn/gi, 'hỗ trợ quay về bản tiếng Nhật gốc bất cứ lúc nào');
+  s = s.replace(
+    /hỗ trợ cài\s*&\s*khôi phục gốc \d+ tệp đảo ngược 2 chiều/gi,
+    'hỗ trợ cài đặt và quay về bản tiếng Nhật gốc an toàn'
+  );
+  s = s.replace(
+    /hỗ trợ( cài( đặt)?\s*(và|&)\s*)?khôi phục( bản)? gốc( \d+ tệp)?( đảo ngược)? 2 chiều an toàn/gi,
+    'hỗ trợ quay về bản tiếng Nhật gốc bất cứ lúc nào'
+  );
   s = s.replace(/Sửa lỗi `?E-VER-CHANGED`?,?\s*/gi, 'Tự nhận diện khi game vừa cập nhật phiên bản mới, ');
   s = s.replace(/Local ADB/gi, 'kết nối không dây');
   s = s.replace(/\s{2,}/g, ' ').replace(/\s+([,.:;])/g, '$1');
   return s.trim();
 }
 
-export function ChangelogSection({ syncState }: ChangelogSectionProps) {
+export const ChangelogSection = memo(function ChangelogSection({
+  syncState,
+}: ChangelogSectionProps) {
   const { ref, visible } = useScrollReveal<HTMLElement>(0.04);
   useSectionParallax(ref);
   const [activeTab, setActiveTab] = useState<'changes' | 'notices'>('changes');
@@ -183,7 +192,8 @@ export function ChangelogSection({ syncState }: ChangelogSectionProps) {
                     ))
                   ) : (
                     <p className="azur-notice-body">
-                      Hiện chưa có thông báo mới. Bạn có thể xem thêm trên trang GitHub bên cạnh.
+                      Hiện chưa có thông báo mới. Bạn có thể nhắn trực tiếp qua Facebook bên cạnh nếu
+                      cần hỗ trợ.
                     </p>
                   )}
                 </div>
@@ -200,22 +210,33 @@ export function ChangelogSection({ syncState }: ChangelogSectionProps) {
               alt=""
               aria-hidden="true"
               className="azur-support-emblem"
+              loading="lazy"
+              decoding="async"
             />
-            <span className="azur-support-kicker">Hỗ trợ &amp; Góp ý</span>
-            <h3 className="azur-support-title">Cần hỗ trợ hoặc báo lỗi dịch?</h3>
+            <span className="azur-support-kicker">Nhóm thực hiện &amp; Hỗ trợ</span>
+            <h3 className="azur-support-title">Cần hỗ trợ cài đặt hoặc góp ý bản dịch?</h3>
             <p className="azur-support-desc">
-              Nếu bạn gặp khó khăn trong lúc cài đặt hoặc thấy câu thoại nào dịch chưa tự nhiên, hãy
-              gửi góp ý để nhóm chỉnh sửa sớm nhất.
+              Gặp khó khăn lúc cài đặt, báo lỗi ứng dụng hoặc góp ý câu thoại dịch thuật — bạn có
+              thể nhắn trực tiếp qua Facebook bên dưới.
             </p>
             <div className="azur-support-stack">
               <a
-                href={`${GITHUB_REPO_URL}/issues`}
+                href={DEV_SUPPORT_FB_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="azur-capsule-link azur-capsule-link--accent"
               >
-                <SocialIcon brand="issues" size={16} />
-                <span>Gửi báo lỗi / góp ý</span>
+                <SocialIcon brand="facebook" size={16} />
+                <span>Dev &amp; Support · Facebook</span>
+              </a>
+              <a
+                href={TRANSLATOR_FB_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="azur-capsule-link azur-capsule-link--astral"
+              >
+                <SocialIcon brand="facebook" size={16} />
+                <span>Dịch giả · Facebook</span>
               </a>
               <a
                 href={currentRelease?.htmlUrl ?? GITHUB_RELEASES_URL}
@@ -232,4 +253,4 @@ export function ChangelogSection({ syncState }: ChangelogSectionProps) {
       </div>
     </section>
   );
-}
+});

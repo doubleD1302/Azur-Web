@@ -1,16 +1,16 @@
-import { useRef, type MouseEvent } from 'react';
+import { memo, useRef, type MouseEvent } from 'react';
 import { smoothScrollToSection, useSectionParallax } from '../hooks/useMotion';
-import { formatBytes, GITHUB_RELEASES_URL, GITHUB_REPO_URL } from '../services/githubSync';
+import { formatBytes, GITHUB_RELEASES_URL } from '../services/githubSync';
 import type { PortalData } from '../types/release';
 import { GameIcon } from './GameIcon';
 import { PlatformIcon } from './PlatformIcon';
-import { SocialIcon } from './SocialIcon';
+import { DEV_SUPPORT_FB_URL, SocialIcon, TRANSLATOR_FB_URL } from './SocialIcon';
 
 interface FooterProps {
   data: PortalData | null;
 }
 
-export function Footer({ data }: FooterProps) {
+export const Footer = memo(function Footer({ data }: FooterProps) {
   const footerRef = useRef<HTMLElement | null>(null);
   useSectionParallax(footerRef);
 
@@ -31,6 +31,8 @@ export function Footer({ data }: FooterProps) {
         alt=""
         aria-hidden="true"
         className="azur-footer-astrolabe"
+        loading="lazy"
+        decoding="async"
       />
 
       <div className="azur-container azur-footer-shell">
@@ -40,6 +42,8 @@ export function Footer({ data }: FooterProps) {
             src="./assets/ui/star-polaris.png"
             alt=""
             className="azur-footer-ornament-mark"
+            loading="lazy"
+            decoding="async"
           />
           <span className="azur-footer-ornament-line azur-footer-ornament-line--right" />
         </div>
@@ -50,6 +54,8 @@ export function Footer({ data }: FooterProps) {
               src="./assets/brand/logo-wordmark.png"
               alt="Azur Promilia"
               className="azur-footer-logo"
+              loading="lazy"
+              decoding="async"
             />
             <p className="azur-footer-lead">
               Trang tải chính thức ứng dụng cài Tiếng Việt cộng đồng cho người chơi Azur Promilia
@@ -129,8 +135,30 @@ export function Footer({ data }: FooterProps) {
           </div>
 
           <div className="azur-footer-col">
-            <h3 className="azur-footer-heading">Hỗ trợ &amp; Góp ý</h3>
+            <h3 className="azur-footer-heading">Credit &amp; Hỗ trợ</h3>
             <ul className="azur-footer-list">
+              <li>
+                <a
+                  href={DEV_SUPPORT_FB_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="azur-footer-nav-link azur-footer-nav-link--brand"
+                >
+                  <SocialIcon brand="facebook" size={15} className="azur-footer-link-icon" />
+                  <span>Dev &amp; Support: Facebook</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={TRANSLATOR_FB_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="azur-footer-nav-link azur-footer-nav-link--brand"
+                >
+                  <SocialIcon brand="facebook" size={15} className="azur-footer-link-icon" />
+                  <span>Dịch giả: Facebook</span>
+                </a>
+              </li>
               <li>
                 <a
                   href={latest?.htmlUrl ?? GITHUB_RELEASES_URL}
@@ -142,29 +170,32 @@ export function Footer({ data }: FooterProps) {
                   <span>Trang phát hành GitHub</span>
                 </a>
               </li>
-              <li>
-                <a
-                  href={`${GITHUB_REPO_URL}/issues`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="azur-footer-nav-link azur-footer-nav-link--brand"
-                >
-                  <SocialIcon brand="issues" size={15} className="azur-footer-link-icon" />
-                  <span>Báo lỗi / Góp ý bản dịch</span>
-                </a>
-              </li>
             </ul>
-            <p className="azur-footer-note">
-              Có bản dịch mới chỉ cần mở ứng dụng bấm cập nhật, không phải tải lại từ đầu.
-            </p>
           </div>
         </div>
 
         <div className="azur-footer-bottom">
           <p className="azur-footer-disclaimer">
-            Dự án dịch Tiếng Việt phi lợi nhuận do cộng đồng thực hiện. Không trực thuộc Manjuu hay
-            Yostar. Hình ảnh và tài nguyên trò chơi thuộc bản quyền ©Manjuu Co., Ltd. / ©Yostar,
-            Inc.
+            Thực hiện bởi{' '}
+            <a
+              href={DEV_SUPPORT_FB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="azur-footer-credit-link"
+            >
+              Dev &amp; Support
+            </a>{' '}
+            cùng{' '}
+            <a
+              href={TRANSLATOR_FB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="azur-footer-credit-link"
+            >
+              Dịch giả
+            </a>
+            . Dự án phi lợi nhuận của cộng đồng, không trực thuộc Manjuu hay Yostar (©Manjuu /
+            ©Yostar).
           </p>
           <a href="#top" onClick={jump('top')} className="azur-footer-top-btn">
             <span>Về đầu trang</span>
@@ -176,4 +207,4 @@ export function Footer({ data }: FooterProps) {
       </div>
     </footer>
   );
-}
+});

@@ -1,16 +1,15 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { smoothScrollToSection } from '../hooks/useMotion';
-import { GITHUB_REPO_URL } from '../services/githubSync';
 import type { PortalData } from '../types/release';
 import { GameIcon } from './GameIcon';
 import { PlatformIcon } from './PlatformIcon';
-import { SocialIcon } from './SocialIcon';
+import { DEV_SUPPORT_FB_URL, SocialIcon, TRANSLATOR_FB_URL } from './SocialIcon';
 
 interface CompanionWidgetProps {
   data: PortalData | null;
 }
 
-export function CompanionWidget({ data }: CompanionWidgetProps) {
+export const CompanionWidget = memo(function CompanionWidget({ data }: CompanionWidgetProps) {
   const [open, setOpen] = useState(false);
   const latest = data?.latest;
   const apk = latest?.apk;
@@ -20,7 +19,7 @@ export function CompanionWidget({ data }: CompanionWidgetProps) {
       {open && (
         <div className="azur-companion-card" role="dialog" aria-label="Lối tắt nhanh">
           <div className="azur-companion-head">
-            <span className="azur-companion-title">Lối tắt nhanh</span>
+            <span className="azur-companion-title">Lối tắt &amp; Hỗ trợ</span>
             <button
               type="button"
               className="azur-companion-close"
@@ -54,25 +53,22 @@ export function CompanionWidget({ data }: CompanionWidgetProps) {
               <GameIcon name="guide" size={14} />
             </a>
             <a
-              href="#faq"
-              className="azur-companion-action"
-              onClick={(e) => {
-                e.preventDefault();
-                setOpen(false);
-                smoothScrollToSection('faq');
-              }}
-            >
-              <span>Câu hỏi thường gặp</span>
-              <GameIcon name="info" size={14} />
-            </a>
-            <a
-              href={`${GITHUB_REPO_URL}/issues`}
+              href={DEV_SUPPORT_FB_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="azur-companion-action"
             >
-              <span>Báo lỗi / Góp ý</span>
-              <SocialIcon brand="issues" size={15} />
+              <span>Dev &amp; Support (Facebook)</span>
+              <SocialIcon brand="facebook" size={14} />
+            </a>
+            <a
+              href={TRANSLATOR_FB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="azur-companion-action"
+            >
+              <span>Dịch giả (Facebook)</span>
+              <SocialIcon brand="facebook" size={14} />
             </a>
           </div>
         </div>
@@ -84,10 +80,10 @@ export function CompanionWidget({ data }: CompanionWidgetProps) {
         aria-label={open ? 'Đóng lối tắt nhanh' : 'Mở lối tắt nhanh'}
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        title="Lối tắt nhanh"
+        title="Lối tắt & Hỗ trợ"
       >
-        <img src="./assets/brand/companion.png" alt="Lối tắt Azur Promilia" />
+        <img src="./assets/brand/companion.png" alt="Lối tắt Azur Promilia" decoding="async" />
       </button>
     </div>
   );
-}
+});

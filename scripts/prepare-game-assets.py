@@ -175,15 +175,15 @@ def main() -> None:
     index = load_csv_index()
     provenance: list[dict] = []
 
-    # 1a. Hero Starry Sky Backdrop (clean starry night mountains crop, zero tiny corner figure)
+    # 1a. Hero Starry Sky Backdrop (1280x720 — low decoded RAM, atmospheric backdrop)
     sky_im, sky_meta = decode_unity_texture(index, "Assets/ResourcesAssets/UI/Texture/Login/tex_bg_login_new.png")
-    sky_crop = sky_im.crop((0, 0, 1440, 810)).convert("RGB")
+    sky_crop = sky_im.crop((0, 0, 1440, 810)).resize((1280, 720), Image.Resampling.LANCZOS).convert("RGB")
     dst_sky = art_dir / "hero-keyart.webp"
-    sky_crop.save(dst_sky, format="WEBP", quality=88, method=6)
+    sky_crop.save(dst_sky, format="WEBP", quality=80, method=6)
     provenance.append({
         "kind": "unity_decoded_art",
         **sky_meta,
-        "transform": "crop(0,0,1440,810) starry sky -> RGB WebP (q=88)",
+        "transform": "crop(0,0,1440,810) -> resize(1280x720) RGB WebP (q=80)",
         "output": "public/assets/art/hero-keyart.webp",
         "size_px": list(sky_crop.size),
         "bytes": dst_sky.stat().st_size,
@@ -191,20 +191,20 @@ def main() -> None:
     })
     print(f"ART   -> {'art/hero-keyart.webp':34s} {sky_crop.size[0]}x{sky_crop.size[1]} ({dst_sky.stat().st_size:,} B)")
 
-    # 1b. Hero Focal Illustration — Hanbi Aurora Starfield Splash (RGBA, uncropped!)
+    # 1b. Hero Focal Illustration — Hanbi Aurora Starfield Splash (820px RGBA — crisp yet low VRAM)
     hanbi_im, hanbi_meta = decode_unity_texture(index, "tex_icon_hero_bgfull_107003__z81")
     bbox = hanbi_im.getbbox()
     if bbox:
         hanbi_im = hanbi_im.crop(bbox)
-    target_w = 1080
+    target_w = 820
     target_h = int(round(hanbi_im.height * (target_w / hanbi_im.width)))
     hanbi_resized = hanbi_im.resize((target_w, target_h), Image.Resampling.LANCZOS)
     dst_focal = art_dir / "hero-focal.webp"
-    hanbi_resized.save(dst_focal, format="WEBP", quality=90, method=6)
+    hanbi_resized.save(dst_focal, format="WEBP", quality=86, method=6)
     provenance.append({
         "kind": "unity_decoded_hero_splash",
         **hanbi_meta,
-        "transform": f"trim_alpha -> resize({target_w}x{target_h}) RGBA WebP (q=90)",
+        "transform": f"trim_alpha -> resize({target_w}x{target_h}) RGBA WebP (q=86)",
         "output": "public/assets/art/hero-focal.webp",
         "size_px": list(hanbi_resized.size),
         "bytes": dst_focal.stat().st_size,
@@ -212,15 +212,15 @@ def main() -> None:
     })
     print(f"ART   -> {'art/hero-focal.webp':34s} {hanbi_resized.size[0]}x{hanbi_resized.size[1]} ({dst_focal.stat().st_size:,} B)")
 
-    # 1c. Download Showcase Banner — Cilia & Winged Pegasus by the Azure Stream, centered framing (1180x736)
+    # 1c. Download Showcase Banner — Cilia & Winged Pegasus (960x600 — exact 16:10 display budget)
     cilia_im, cilia_meta = decode_unity_texture(index, "Assets/ResourcesAssets/UI/Texture/Loading/tex_bg_loading_109.png")
-    cilia_crop = cilia_im.crop((340, 0, 1520, 736)).convert("RGB")
+    cilia_crop = cilia_im.crop((340, 0, 1518, 736)).resize((960, 600), Image.Resampling.LANCZOS).convert("RGB")
     dst_stage = art_dir / "stage-apk.webp"
-    cilia_crop.save(dst_stage, format="WEBP", quality=90, method=6)
+    cilia_crop.save(dst_stage, format="WEBP", quality=85, method=6)
     provenance.append({
         "kind": "unity_decoded_art",
         **cilia_meta,
-        "transform": "crop(340,0,1520,736) centered focal framing -> RGB WebP (q=90)",
+        "transform": "crop(340,0,1518,736) -> resize(960x600) RGB WebP (q=85)",
         "output": "public/assets/art/stage-apk.webp",
         "size_px": list(cilia_crop.size),
         "bytes": dst_stage.stat().st_size,
@@ -228,24 +228,26 @@ def main() -> None:
     })
     print(f"ART   -> {'art/stage-apk.webp':34s} {cilia_crop.size[0]}x{cilia_crop.size[1]} ({dst_stage.stat().st_size:,} B)")
 
-    # 1d. Changelog & Footer Panoramas
-    for asset_path, rel_out, quality in [
-        ("Assets/ResourcesAssets/UI/Texture/Loading/tex_bg_loading_110.png", "art/changelog-panorama.webp", 86),
-        ("Assets/ResourcesAssets/UI/Texture/Login/tex_bg_login.png", "art/footer-panorama.webp", 86),
+    # 1d. Changelog & Footer Panoramas (downscaled from 2048px to 1280px to save >60% decoded RAM)
+    for asset_path, rel_out, max_w, quality in [
+        ("Assets/ResourcesAssets/UI/Texture/Loading/tex_bg_loading_110.png", "art/changelog-panorama.webp", 1280, 80),
+        ("Assets/ResourcesAssets/UI/Texture/Login/tex_bg_login.png", "art/footer-panorama.webp", 1280, 78),
     ]:
         im, meta = decode_unity_texture(index, asset_path)
+        new_h = int(round(im.height * (max_w / im.width)))
+        im_small = im.resize((max_w, new_h), Image.Resampling.LANCZOS).convert("RGB")
         dst = ASSETS_OUT / rel_out
-        im.convert("RGB").save(dst, format="WEBP", quality=quality, method=6)
+        im_small.save(dst, format="WEBP", quality=quality, method=6)
         provenance.append({
             "kind": "unity_decoded_art",
             **meta,
-            "transform": f"Texture2D -> RGB WebP (q={quality})",
+            "transform": f"Texture2D -> resize({max_w}x{new_h}) RGB WebP (q={quality})",
             "output": f"public/assets/{rel_out}",
-            "size_px": list(im.size),
+            "size_px": list(im_small.size),
             "bytes": dst.stat().st_size,
             "output_sha256": sha256_file(dst),
         })
-        print(f"ART   -> {rel_out:34s} {im.size[0]}x{im.size[1]} ({dst.stat().st_size:,} B)")
+        print(f"ART   -> {rel_out:34s} {im_small.size[0]}x{im_small.size[1]} ({dst.stat().st_size:,} B)")
 
     # 2. Brand Logos & Official Starry Abby Icon
     for asset_path, rel_out, fmt in BRAND_UNITY_SPEC:

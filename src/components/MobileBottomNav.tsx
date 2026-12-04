@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { smoothScrollToSection } from '../hooks/useMotion';
 import { GameIcon, type GameIconName } from './GameIcon';
 
@@ -12,12 +13,14 @@ const MOBILE_NAV_ITEMS: ReadonlyArray<{
 }> = [
   { id: 'top', label: 'Đầu trang', icon: 'home' },
   { id: 'download', label: 'Tải về', icon: 'download' },
-  { id: 'guide', label: 'Hướng dẫn', icon: 'guide' },
-  { id: 'changelog', label: 'Cập nhật', icon: 'notice' },
+  { id: 'guide', label: 'Cách cài', icon: 'guide' },
+  { id: 'changelog', label: 'Bản mới', icon: 'notice' },
   { id: 'faq', label: 'Hỏi đáp', icon: 'info' },
 ];
 
-export function MobileBottomNav({ activeSection }: MobileBottomNavProps) {
+export const MobileBottomNav = memo(function MobileBottomNav({
+  activeSection,
+}: MobileBottomNavProps) {
   return (
     <nav
       className="azur-mobile-dock"
@@ -43,4 +46,4 @@ export function MobileBottomNav({ activeSection }: MobileBottomNavProps) {
       </div>
     </nav>
   );
-}
+});

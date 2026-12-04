@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { usePrefersReducedMotion } from '../hooks/useMotion';
+import { memo, useEffect, useRef, useState } from 'react';
+import { useLitePerfMode, usePrefersReducedMotion } from '../hooks/useMotion';
 
 export interface LoadingProgressInput {
   fontsReady: boolean;
@@ -17,10 +17,10 @@ export function computeLoadingTarget(input: LoadingProgressInput): number {
 
 export function describeLoadingStage(input: LoadingProgressInput): string {
   if (!input.heroArtReady || !input.fontsReady) {
-    return 'Đang nạp phông chữ & khung cảnh Promilia…';
+    return 'Đang nạp giao diện & phông chữ…';
   }
   if (!input.dataReady) {
-    return 'Đang đồng bộ phiên bản từ GitHub…';
+    return 'Đang kiểm tra phiên bản từ GitHub…';
   }
   return 'Sẵn sàng';
 }
@@ -32,25 +32,23 @@ interface LoadingScreenProps {
   onFinished: () => void;
 }
 
-const EXIT_REVEAL_MS = 430;
-const EXIT_TOTAL_MS = 980;
+const EXIT_REVEAL_MS = 320;
+const EXIT_TOTAL_MS = 760;
 
-/**
- * Restrained Azur Promilia starry-cosmos loading curtain:
- * Midnight starfield + slow celestial pulse + official Azur Promilia emblem + 1px hairline meter.
- * Automatically parts along a single luminous diagonal starlight slash (zero click-to-start gate).
- */
-export function LoadingScreen({
+export const LoadingScreen = memo(function LoadingScreen({
   fontsReady,
   heroArtReady,
   dataReady,
   onFinished,
 }: LoadingScreenProps) {
   const reducedMotion = usePrefersReducedMotion();
+  const liteMode = useLitePerfMode();
+  const fastExit = reducedMotion || liteMode;
+
   const rootRef = useRef<HTMLDivElement | null>(null);
-  const [displayPct, setDisplayPct] = useState(reducedMotion ? 100 : 6);
+  const [displayPct, setDisplayPct] = useState(fastExit ? 100 : 12);
   const [phase, setPhase] = useState<'loading' | 'exiting' | 'done'>('loading');
-  const [minHoldPassed, setMinHoldPassed] = useState(reducedMotion);
+  const [minHoldPassed, setMinHoldPassed] = useState(fastExit);
   const [safetyUnlocked, setSafetyUnlocked] = useState(false);
 
   const allReady = (fontsReady && heroArtReady && dataReady) || safetyUnlocked;
@@ -60,7 +58,7 @@ export function LoadingScreen({
   const stageText = allReady
     ? displayPct >= 99
       ? 'Sẵn sàng'
-      : 'Đang mở cổng tải…'
+      : 'Đang mở trang…'
     : describeLoadingStage({ fontsReady, heroArtReady, dataReady });
 
   useEffect(() => {
@@ -72,25 +70,25 @@ export function LoadingScreen({
     };
   }, [phase]);
 
-  // Unconditional 2.6s fail-safe cap so slow networks or throttled tabs never trap the visitor
   useEffect(() => {
     const maxTimer = window.setTimeout(() => {
       setSafetyUnlocked(true);
       setDisplayPct(100);
-    }, 2600);
+    }, 1800);
     return () => window.clearTimeout(maxTimer);
   }, []);
 
   useEffect(() => {
-    if (reducedMotion) {
+    if (fastExit) {
       setMinHoldPassed(true);
       return;
     }
-    const minTimer = window.setTimeout(() => setMinHoldPassed(true), 900);
+    const minTimer = window.setTimeout(() => setMinHoldPassed(true), 380);
     return () => window.clearTimeout(minTimer);
-  }, [reducedMotion]);
+  }, [fastExit]);
 
   useEffect(() => {
+    if (fastExit) return;
     const el = rootRef.current;
     if (!el) return;
     const update = () => {
@@ -105,10 +103,10 @@ export function LoadingScreen({
     update();
     window.addEventListener('resize', update, { passive: true });
     return () => window.removeEventListener('resize', update);
-  }, []);
+  }, [fastExit]);
 
   useEffect(() => {
-    if (reducedMotion) {
+    if (fastExit) {
       setDisplayPct(100);
       return;
     }
@@ -116,7 +114,7 @@ export function LoadingScreen({
     const tick = () => {
       setDisplayPct((prev) => {
         if (prev >= targetPct) return prev;
-        const delta = Math.max(0.9, (targetPct - prev) * 0.12);
+        const delta = Math.max(1.8, (targetPct - prev) * 0.2);
         const next = Math.min(targetPct, prev + delta);
         if (next < targetPct) rafId = window.requestAnimationFrame(tick);
         return next;
@@ -126,7 +124,7 @@ export function LoadingScreen({
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
     };
-  }, [targetPct, reducedMotion]);
+  }, [targetPct, fastExit]);
 
   useEffect(() => {
     if (phase !== 'loading') return;
@@ -138,15 +136,15 @@ export function LoadingScreen({
 
   useEffect(() => {
     if (phase !== 'exiting') return;
-    const revealMs = reducedMotion ? 0 : EXIT_REVEAL_MS;
-    const totalMs = reducedMotion ? 60 : EXIT_TOTAL_MS;
+    const revealMs = fastExit ? 0 : EXIT_REVEAL_MS;
+    const totalMs = fastExit ? 120 : EXIT_TOTAL_MS;
     const revealTimer = window.setTimeout(() => onFinished(), revealMs);
     const doneTimer = window.setTimeout(() => setPhase('done'), totalMs);
     return () => {
       window.clearTimeout(revealTimer);
       window.clearTimeout(doneTimer);
     };
-  }, [phase, reducedMotion, onFinished]);
+  }, [phase, fastExit, onFinished]);
 
   if (phase === 'done') return null;
 
@@ -157,7 +155,7 @@ export function LoadingScreen({
       ref={rootRef}
       className={`azur-loader ${allReady ? 'azur-loader--ready' : ''} ${
         phase === 'exiting' ? 'azur-loader--exiting' : ''
-      }`}
+      } ${fastExit ? 'azur-loader--lite' : ''}`}
       role="status"
       aria-live="polite"
       aria-label={`Đang tải trang ${roundedPct}%`}
@@ -166,13 +164,12 @@ export function LoadingScreen({
       <div className="azur-loader-half azur-loader-half--top" aria-hidden="true" />
       <div className="azur-loader-half azur-loader-half--bottom" aria-hidden="true" />
 
-      <div className="azur-loader-pulse" aria-hidden="true" />
-
       <div className="azur-loader-core">
         <img
           src="./assets/brand/logo-full.webp"
           alt="Azur Promilia"
           className="azur-loader-logo"
+          decoding="async"
         />
 
         <div className="azur-loader-meter">
@@ -180,10 +177,6 @@ export function LoadingScreen({
             <div
               className="azur-loader-fill"
               style={{ transform: `scaleX(${displayPct / 100})` }}
-            />
-            <div
-              className="azur-loader-head"
-              style={{ left: `${displayPct}%` }}
             />
           </div>
           <div className="azur-loader-row">
@@ -193,7 +186,7 @@ export function LoadingScreen({
         </div>
       </div>
 
-      <div className="azur-loader-slash" aria-hidden="true" />
+      {!fastExit && <div className="azur-loader-slash" aria-hidden="true" />}
     </div>
   );
-}
+});

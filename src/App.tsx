@@ -10,7 +10,7 @@ import { LoadingScreen } from './components/LoadingScreen';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { Navbar } from './components/Navbar';
 import { StarfieldCanvas } from './components/StarfieldCanvas';
-import { useScrollMetrics } from './hooks/useMotion';
+import { isLitePerfMode, useScrollMetrics } from './hooks/useMotion';
 import { loadSnapshot, syncWithGitHub } from './services/githubSync';
 import type { PortalData, SyncState } from './types/release';
 
@@ -18,10 +18,12 @@ const SECTION_IDS = ['top', 'download', 'guide', 'changelog', 'faq'] as const;
 
 export function App() {
   const baselineRef = useRef<PortalData | null>(null);
-  const { progress: scrollProgress, activeId } = useScrollMetrics(SECTION_IDS);
+  const progressBarRef = useRef<HTMLDivElement | null>(null);
+  const navHeaderRef = useRef<HTMLElement | null>(null);
+  const activeId = useScrollMetrics(SECTION_IDS, progressBarRef, navHeaderRef);
 
-  const [fontsReady, setFontsReady] = useState(false);
-  const [heroArtReady, setHeroArtReady] = useState(false);
+  const [fontsReady, setFontsReady] = useState(() => isLitePerfMode());
+  const [heroArtReady, setHeroArtReady] = useState(() => isLitePerfMode());
   const [introFinished, setIntroFinished] = useState(false);
 
   const [syncState, setSyncState] = useState<SyncState>({
@@ -34,8 +36,13 @@ export function App() {
   });
 
   useEffect(() => {
-    let active = true;
+    if (isLitePerfMode()) {
+      setFontsReady(true);
+      setHeroArtReady(true);
+      return;
+    }
 
+    let active = true;
     if (typeof document !== 'undefined' && 'fonts' in document && document.fonts?.ready) {
       void document.fonts.ready.then(() => {
         if (active) setFontsReady(true);
@@ -100,6 +107,10 @@ export function App() {
     void runSync(false);
   }, [runSync]);
 
+  const handleRefresh = useCallback(() => {
+    void runSync(true);
+  }, [runSync]);
+
   const handleLoaderFinished = useCallback(() => {
     setIntroFinished(true);
   }, []);
@@ -119,9 +130,10 @@ export function App() {
 
       <Navbar
         syncState={syncState}
-        onRefresh={() => void runSync(true)}
-        scrollProgress={scrollProgress}
+        onRefresh={handleRefresh}
         activeSection={activeId}
+        progressBarRef={progressBarRef}
+        headerRef={navHeaderRef}
       />
 
       <main className="azur-page-flow">

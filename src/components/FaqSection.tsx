@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { FAQ_ITEMS } from '../data/content';
 import { useScrollReveal } from '../hooks/useMotion';
 
-export function FaqSection() {
+export const FaqSection = memo(function FaqSection() {
   const { ref, visible } = useScrollReveal<HTMLElement>(0.04);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
@@ -26,7 +26,6 @@ export function FaqSection() {
           </p>
         </div>
 
-        {/* Open numbered hairline index — zero stacked rectangular card boxes */}
         <div className="azur-faq-index">
           {FAQ_ITEMS.map((item, idx) => {
             const open = openIndex === idx;
@@ -69,4 +68,4 @@ export function FaqSection() {
       </div>
     </section>
   );
-}
+});

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { memo, useRef, useState } from 'react';
 import { useScrollReveal, useSectionParallax } from '../hooks/useMotion';
 import { copyText } from '../services/clipboard';
 import { formatBytes, formatViDate, formatViNumber } from '../services/githubSync';
@@ -10,7 +10,7 @@ interface DownloadDeckProps {
   syncState: SyncState;
 }
 
-export function DownloadDeck({ syncState }: DownloadDeckProps) {
+export const DownloadDeck = memo(function DownloadDeck({ syncState }: DownloadDeckProps) {
   const { ref, visible } = useScrollReveal<HTMLElement>(0.04);
   const stageRef = useRef<HTMLElement | null>(null);
   useSectionParallax(stageRef);
@@ -59,6 +59,7 @@ export function DownloadDeck({ syncState }: DownloadDeckProps) {
                   alt="Ứng dụng Azur Promilia Việt Hóa cho Android"
                   className="azur-stage-img"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
               <div className="azur-stage-media-scrim" aria-hidden="true" />
@@ -77,6 +78,8 @@ export function DownloadDeck({ syncState }: DownloadDeckProps) {
               alt=""
               aria-hidden="true"
               className="azur-stage-ornament"
+              loading="lazy"
+              decoding="async"
             />
           </div>
 
@@ -142,7 +145,7 @@ export function DownloadDeck({ syncState }: DownloadDeckProps) {
                 aria-disabled={!apk}
               >
                 <span className="azur-cosmos-sigil" aria-hidden="true">
-                  <img src="./assets/ui/star-polaris.png" alt="" />
+                  <img src="./assets/ui/star-polaris.png" alt="" decoding="async" />
                 </span>
                 <span className="azur-btn-title">
                   Tải về cho Android{latest ? ` · v${latest.version}` : ''}
@@ -203,4 +206,4 @@ export function DownloadDeck({ syncState }: DownloadDeckProps) {
       </div>
     </section>
   );
-}
+});

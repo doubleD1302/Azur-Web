@@ -1,7 +1,7 @@
-import { useEffect, useRef, type MouseEvent } from 'react';
+import { memo, useEffect, useRef, type MouseEvent } from 'react';
 import {
   smoothScrollToSection,
-  usePrefersReducedMotion,
+  useLitePerfMode,
   useSectionParallax,
 } from '../hooks/useMotion';
 import { formatBytes, formatViDate } from '../services/githubSync';
@@ -14,17 +14,21 @@ interface HeroSectionProps {
   revealed: boolean;
 }
 
-export function HeroSection({ syncState, revealed }: HeroSectionProps) {
+export const HeroSection = memo(function HeroSection({
+  syncState,
+  revealed,
+}: HeroSectionProps) {
   const heroRef = useRef<HTMLElement | null>(null);
-  const reducedMotion = usePrefersReducedMotion();
+  const liteMode = useLitePerfMode();
   useSectionParallax(heroRef);
 
   const data = syncState.data;
   const latest = data?.latest;
   const apk = latest?.apk;
 
+  // Desktop mouse parallax disabled automatically on weak devices & touch screens
   useEffect(() => {
-    if (reducedMotion) return;
+    if (liteMode) return;
     const el = heroRef.current;
     if (!el) return;
 
@@ -35,12 +39,12 @@ export function HeroSection({ syncState, revealed }: HeroSectionProps) {
     let currentY = 0;
 
     const animate = () => {
-      currentX += (targetX - currentX) * 0.08;
-      currentY += (targetY - currentY) * 0.08;
+      currentX += (targetX - currentX) * 0.1;
+      currentY += (targetY - currentY) * 0.1;
       el.style.setProperty('--hero-px', currentX.toFixed(3));
       el.style.setProperty('--hero-py', currentY.toFixed(3));
 
-      if (Math.abs(targetX - currentX) > 0.002 || Math.abs(targetY - currentY) > 0.002) {
+      if (Math.abs(targetX - currentX) > 0.004 || Math.abs(targetY - currentY) > 0.004) {
         rafId = window.requestAnimationFrame(animate);
       } else {
         rafId = 0;
@@ -73,7 +77,7 @@ export function HeroSection({ syncState, revealed }: HeroSectionProps) {
       el.removeEventListener('pointermove', onPointerMove);
       el.removeEventListener('pointerleave', onPointerLeave);
     };
-  }, [reducedMotion]);
+  }, [liteMode]);
 
   const jumpTo = (id: string) => (e: MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
@@ -88,15 +92,30 @@ export function HeroSection({ syncState, revealed }: HeroSectionProps) {
     >
       <div className="azur-hero-backdrop" aria-hidden="true">
         <div className="azur-hero-sky-layer">
-          <img src="./assets/art/hero-keyart.webp" alt="" className="azur-hero-sky" />
+          <img
+            src="./assets/art/hero-keyart.webp"
+            alt=""
+            className="azur-hero-sky"
+            decoding="async"
+          />
         </div>
         <div className="azur-hero-scrim" />
         <div className="azur-hero-cosmos-glow" />
-        <img src="./assets/ui/compass-ring.png" alt="" className="azur-hero-compass" />
+        <img
+          src="./assets/ui/compass-ring.png"
+          alt=""
+          className="azur-hero-compass"
+          decoding="async"
+        />
 
-        {/* Uncropped Hanbi Aurora Starfield Official Splash framed cleanly on the right */}
         <div className="azur-hero-focal-wrap">
-          <img src="./assets/art/hero-focal.webp" alt="" className="azur-hero-focal" />
+          <img
+            src="./assets/art/hero-focal.webp"
+            alt=""
+            className="azur-hero-focal"
+            decoding="async"
+            fetchPriority="high"
+          />
         </div>
         <div className="azur-hero-bottom-fade" />
       </div>
@@ -109,6 +128,7 @@ export function HeroSection({ syncState, revealed }: HeroSectionProps) {
               alt=""
               aria-hidden="true"
               className="azur-hero-kicker-mark"
+              decoding="async"
             />
             <span>Bản dịch Tiếng Việt dành cho Android</span>
           </div>
@@ -130,7 +150,7 @@ export function HeroSection({ syncState, revealed }: HeroSectionProps) {
               className="azur-cosmos-btn azur-cosmos-btn--primary azur-btn-shimmer"
             >
               <span className="azur-cosmos-sigil" aria-hidden="true">
-                <img src="./assets/ui/star-polaris.png" alt="" />
+                <img src="./assets/ui/star-polaris.png" alt="" decoding="async" />
               </span>
               <span className="azur-btn-meta">
                 <span className="azur-btn-title">Tải ứng dụng Việt hóa</span>
@@ -168,7 +188,6 @@ export function HeroSection({ syncState, revealed }: HeroSectionProps) {
         </div>
       </div>
 
-      {/* Plain-language 4-column summary strip */}
       <div className="azur-container">
         <div
           className="azur-ledger azur-enter azur-enter--5"
@@ -243,4 +262,4 @@ export function HeroSection({ syncState, revealed }: HeroSectionProps) {
       </div>
     </section>
   );
-}
+});
