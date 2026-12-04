@@ -1,0 +1,616 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-04T15:32:22.085237+07:00",
+  "game": "Azur Promilia (JP)",
+  "total_asset_bytes": 1552799,
+  "count": 55,
+  "assets": [
+    {
+      "kind": "unity_decoded_art",
+      "asset": "Assets/ResourcesAssets/UI/Texture/BackGround/tex_bg_login_new.png",
+      "bundle": "345495",
+      "bundle_sha256": "d5d822fbf5e65ec00786467d95b082e1061e6b4fdbbe08ab061a90901b2811a5",
+      "object_id": -374800259760922134,
+      "transform": "crop(0,0,1440,810) starry sky -> RGB WebP (q=88)",
+      "output": "public/assets/art/hero-keyart.webp",
+      "size_px": [
+        1440,
+        810
+      ],
+      "bytes": 106624,
+      "output_sha256": "4fd5cc06a1ccc778a1f6b765348b5f85b74593d6f2d0f2f47d653c7995c7f5f8"
+    },
+    {
+      "kind": "unity_decoded_hero_splash",
+      "asset": "Assets/ResourcesAssets/UI/Texture/GachaHero/GachaHeroSR/tex_icon_hero_bgfull_107003__z81.png",
+      "bundle": "346780",
+      "bundle_sha256": "03eeeaf5ee9332a6c12577463f4faf4103ef458a12cdc40d4faa8eb0f4d59c58",
+      "object_id": 9032684485734482101,
+      "transform": "trim_alpha -> resize(1080x794) RGBA WebP (q=90)",
+      "output": "public/assets/art/hero-focal.webp",
+      "size_px": [
+        1080,
+        794
+      ],
+      "bytes": 198676,
+      "output_sha256": "f6f8f25bccf8e2613007a948b762b2078900d20533f27d2918449b563f0f9690"
+    },
+    {
+      "kind": "unity_decoded_art",
+      "asset": "Assets/ResourcesAssets/UI/Texture/Loading/tex_bg_loading_109.png",
+      "bundle": "347951",
+      "bundle_sha256": "ea02b1aed1f250db63aa160aa9b72829310ff0e58ef3220ec6f63e1485a94ada",
+      "object_id": -7521725482135935717,
+      "transform": "crop(340,0,1520,736) centered focal framing -> RGB WebP (q=90)",
+      "output": "public/assets/art/stage-apk.webp",
+      "size_px": [
+        1180,
+        736
+      ],
+      "bytes": 120832,
+      "output_sha256": "154b63bb0f7d339acb91f6e2ce9abdfba9cdc42e6645dd82a9ab6f07676956c2"
+    },
+    {
+      "kind": "unity_decoded_art",
+      "asset": "Assets/ResourcesAssets/UI/Texture/Loading/tex_bg_loading_110.png",
+      "bundle": "347952",
+      "bundle_sha256": "48a100c94caf5600617b34b6c3523829780f0d60330456d246c2c80ee0540987",
+      "object_id": 5523169232406606702,
+      "transform": "Texture2D -> RGB WebP (q=86)",
+      "output": "public/assets/art/changelog-panorama.webp",
+      "size_px": [
+        2048,
+        736
+      ],
+      "bytes": 81974,
+      "output_sha256": "668a1dc0e83654adceda01de49b6f63611213bd398103d079af876b111f7ef55"
+    },
+    {
+      "kind": "unity_decoded_art",
+      "asset": "Assets/ResourcesAssets/UI/Texture/BackGround/tex_bg_login.png",
+      "bundle": "345494",
+      "bundle_sha256": "7e381d2f336d1ff6e956886ee7ed43c6a97a9f38ab7e84854169120db4de9cc7",
+      "object_id": 5666581397646941228,
+      "transform": "Texture2D -> RGB WebP (q=86)",
+      "output": "public/assets/art/footer-panorama.webp",
+      "size_px": [
+        2048,
+        1152
+      ],
+      "bytes": 303092,
+      "output_sha256": "654142264fe9fc024c15bc0f5c6c0063b11da26f732864ca562d9a8f247295b4"
+    },
+    {
+      "kind": "brand_logo",
+      "asset": "Assets/ResourcesAssets/UI/StaticPages/Textures/tex_login_icon_logo2.png",
+      "object_id": -3422173002381932894,
+      "output": "public/assets/brand/logo-full.webp",
+      "size_px": [
+        640,
+        480
+      ],
+      "bytes": 91660,
+      "output_sha256": "ad4e9caa49b266d0ea2719adad60c8683ca07bc31778bdd0c40b97f0ea90d727"
+    },
+    {
+      "kind": "brand_logo",
+      "asset": "Assets/ResourcesAssets/UI/StaticPages/Textures/tex_login_icon.png",
+      "bundle": "1",
+      "bundle_sha256": "c7c80b98b263f161583a2ab52a5b7039636acbabcac8c365f9f37224d11bc4b3",
+      "object_id": -4516712539781623324,
+      "output": "public/assets/brand/logo-wordmark.png",
+      "size_px": [
+        258,
+        115
+      ],
+      "bytes": 5749,
+      "output_sha256": "33e4a7fefb87a339563547978e5c84894f05ff0c16e8d7a824f24a8acb05636b"
+    },
+    {
+      "kind": "brand_logo",
+      "asset": "Assets/ResourcesAssets/UI/StaticPages/Textures/tex_welcome_icon_logo2.png",
+      "bundle": "1",
+      "bundle_sha256": "c7c80b98b263f161583a2ab52a5b7039636acbabcac8c365f9f37224d11bc4b3",
+      "object_id": -5869119244596459317,
+      "output": "public/assets/brand/manjuu.webp",
+      "size_px": [
+        640,
+        222
+      ],
+      "bytes": 13916,
+      "output_sha256": "ef5f255e02003414c6ef8c6f3df85c142a2a145daeaaffef8e6e62540ed160c3"
+    },
+    {
+      "kind": "brand_app_icon",
+      "source": "launcher-android/app/src/main/res/drawable/app_icon.png",
+      "source_sha256": "71364326c76a4b733f0e0aba55394547b64d521b335a0d4941198abce18d5753",
+      "output": "public/assets/brand/app-icon.png",
+      "size_px": [
+        256,
+        256
+      ],
+      "bytes": 111381,
+      "output_sha256": "b2832fb1e7de5c82d92e8c394a52e149960846609696a7bc621e9519d43ae7f9"
+    },
+    {
+      "kind": "companion_avatar",
+      "source": "launcher-android/app/src/main/res/drawable/app_icon.png",
+      "source_sha256": "71364326c76a4b733f0e0aba55394547b64d521b335a0d4941198abce18d5753",
+      "output": "public/assets/brand/companion.png",
+      "size_px": [
+        192,
+        192
+      ],
+      "bytes": 74692,
+      "output_sha256": "e6f2155802f081a0872d924847d3ad2ea35fc198bdc222356ac1dbe0cf59308e"
+    },
+    {
+      "kind": "favicon",
+      "source": "launcher-android/app/src/main/res/drawable/app_icon.png",
+      "source_sha256": "71364326c76a4b733f0e0aba55394547b64d521b335a0d4941198abce18d5753",
+      "output": "public/favicon.png",
+      "size_px": [
+        64,
+        64
+      ],
+      "bytes": 10987,
+      "output_sha256": "1e03aec067525be21a774c8bd0274d411ede06638f7c7ea5aed82dfab0168e65"
+    },
+    {
+      "kind": "game_ui_ornament",
+      "asset": "Assets/Arts/UI/Page/CommonTip/tex_commom_dec_01.png",
+      "object_id": -6243836297879442574,
+      "transform": "white_alpha (gain=1.15)",
+      "output": "public/assets/ui/star-polaris.png",
+      "size_px": [
+        57,
+        64
+      ],
+      "bytes": 1157,
+      "output_sha256": "12e4ba8f52f6fb0347c7ef2921d19fba1f9b221996f06f7081cf3af567ce9734"
+    },
+    {
+      "kind": "game_ui_ornament",
+      "asset": "Assets/ResourcesAssets/UI/Texture/TimeLoopNew/tex_timeskip_dec_01.png",
+      "bundle": "353748",
+      "bundle_sha256": "e461b23dbe5c99b7c713a829c583fdcbad1eab907d79b67e4c8404c18cc61d5f",
+      "object_id": -1774204041691355726,
+      "transform": "white_alpha (gain=2.2)",
+      "output": "public/assets/ui/astrolabe-arc.png",
+      "size_px": [
+        640,
+        286
+      ],
+      "bytes": 32347,
+      "output_sha256": "0eceee8ed47b52f4e7c29da1a1f6cf2fccb2d0dea28d0a976836c86ca8e4e0ad"
+    },
+    {
+      "kind": "game_ui_ornament",
+      "asset": "Assets/Arts/UI_FX/AAACommon/Tex/tex_ui_common_dec_ring_02.png",
+      "bundle": "139460",
+      "bundle_sha256": "064238ad3161b3ba65cf8586fdaeb0c474eaab9df9242e60dea536071ac4e58a",
+      "object_id": 2686164088039517071,
+      "transform": "white_alpha (gain=2.2)",
+      "output": "public/assets/ui/compass-ring.png",
+      "size_px": [
+        640,
+        640
+      ],
+      "bytes": 18992,
+      "output_sha256": "529c3fe48ef37b78dd4bd7a338e0e0615616f31d8f799d40330782cdaa91932c"
+    },
+    {
+      "kind": "game_ui_ornament",
+      "asset": "Assets/Arts/UI/Page/PreDownload/tex_downloading_bg_03_circle_1.png",
+      "object_id": -1993886118072439529,
+      "transform": "white_alpha (gain=1.25)",
+      "output": "public/assets/ui/orbit-ellipse.png",
+      "size_px": [
+        204,
+        82
+      ],
+      "bytes": 3332,
+      "output_sha256": "b44ffa0dd42e2c8c0268ab6c8ceb98c8f40973f669b6ff456671b72acf552c51"
+    },
+    {
+      "kind": "game_ui_ornament",
+      "asset": "Assets/Arts/UI/Page/PreDownload/tex_downloading_bg_03_circle_2.png",
+      "object_id": 5939503644445460241,
+      "transform": "white_alpha (gain=1.3)",
+      "output": "public/assets/ui/ring-off.png",
+      "size_px": [
+        148,
+        146
+      ],
+      "bytes": 2872,
+      "output_sha256": "7a00f428b6b73677dcdd313efff832315116a706a11ff5ad83027238cc3bf74a"
+    },
+    {
+      "kind": "game_ui_ornament",
+      "asset": "Assets/Arts/UI/Page/PreDownload/tex_downloading_bg_03_circle_3.png",
+      "object_id": 8310163001029253017,
+      "transform": "white_alpha (gain=1.15)",
+      "output": "public/assets/ui/ring-on.png",
+      "size_px": [
+        150,
+        150
+      ],
+      "bytes": 3052,
+      "output_sha256": "e4579c72cfa76cafba8b44ab7dc62e542735b4602b508a246d0890bd2818ef9b"
+    },
+    {
+      "kind": "game_ui_ornament",
+      "asset": "Assets/ResourcesAssets/UI/Texture/Common/tex_common_dec_tc.png",
+      "bundle": "345786",
+      "bundle_sha256": "50a7b976a2aff034c2b7b85b284f8e6d3e0c9aab7bc202c640d12b295ed8bf19",
+      "object_id": -7798700812402985084,
+      "transform": "white_alpha (gain=1.2)",
+      "output": "public/assets/ui/crest-divider.png",
+      "size_px": [
+        640,
+        320
+      ],
+      "bytes": 45059,
+      "output_sha256": "601282e6aadef21bd726d9c1736311209d6e3ad6bc0a6cb444122902b924f2b0"
+    },
+    {
+      "kind": "game_ui_ornament",
+      "asset": "Assets/Arts/UI/Page/Loading/tex_loading_dec_zsline_s.png",
+      "object_id": 7382534136263702117,
+      "transform": "rgba (gain=1.0)",
+      "output": "public/assets/ui/filigree-line.png",
+      "size_px": [
+        125,
+        22
+      ],
+      "bytes": 777,
+      "output_sha256": "efe45498c315cfaad78446965befb19f8fc899c008de60b8b5959ba5f3f2ba67"
+    },
+    {
+      "kind": "game_ui_ornament",
+      "asset": "Assets/ResourcesAssets/UI/StaticPages/Textures/tex_login_bar_dec.png",
+      "bundle": "1",
+      "bundle_sha256": "c7c80b98b263f161583a2ab52a5b7039636acbabcac8c365f9f37224d11bc4b3",
+      "object_id": -4162725319151437187,
+      "transform": "rgba (gain=1.0)",
+      "output": "public/assets/ui/cyan-beam.png",
+      "size_px": [
+        331,
+        12
+      ],
+      "bytes": 3303,
+      "output_sha256": "f59ab3bf20bdfb345585a94eab0feb905f17d1b292266338196caf01d75923d6"
+    },
+    {
+      "kind": "game_ui_ornament",
+      "asset": "Assets/Arts/UI/Page/Announcement/tex_notice_dec_logo.png",
+      "object_id": -5533921124308604343,
+      "transform": "rgba (gain=1.0)",
+      "output": "public/assets/ui/pammy-news.png",
+      "size_px": [
+        432,
+        154
+      ],
+      "bytes": 57561,
+      "output_sha256": "07fdd788271416464a94320c102671d13233e778ba97e27c41cd3b2f9b5272ac"
+    },
+    {
+      "kind": "game_ui_icon",
+      "source": "AzurPromiliaJP_Data/resources.assets",
+      "name": "ys_device_android",
+      "object_id": 97,
+      "output": "public/assets/ui/icons/icon_adb.png",
+      "size_px": [
+        64,
+        64
+      ],
+      "bytes": 945,
+      "output_sha256": "4d29faebdeba2f3a7fba82cd18e4913628afc9bcd1d1d460003443ce2e77c3d9"
+    },
+    {
+      "kind": "game_ui_icon",
+      "asset": "Assets/Arts/UI/Page/Common/Effect/tex_common_btn_confirm_icon.png",
+      "object_id": 1705454106273639360,
+      "output": "public/assets/ui/icons/icon_check.png",
+      "size_px": [
+        64,
+        64
+      ],
+      "bytes": 1996,
+      "output_sha256": "088ee0c570f4dbe7a5ad59540013a66bb06323a2257606a40bb48ad0a5053b32"
+    },
+    {
+      "kind": "game_ui_icon",
+      "source": "AzurPromiliaJP_Data/resources.assets",
+      "name": "copy_icon",
+      "object_id": 235,
+      "output": "public/assets/ui/icons/icon_copy.png",
+      "size_px": [
+        64,
+        64
+      ],
+      "bytes": 1832,
+      "output_sha256": "8d3f884b2092cf9d6b89cda00c19c9ac2f50ebcba00d98c3c6d640228731ca11"
+    },
+    {
+      "kind": "game_ui_icon",
+      "asset": "Assets/Arts/UI/Page/Common/icon/tex_common_icon_arrow.png",
+      "object_id": 3337639012387865969,
+      "output": "public/assets/ui/icons/icon_download.png",
+      "size_px": [
+        64,
+        64
+      ],
+      "bytes": 1719,
+      "output_sha256": "12bae7678f25ed687933b81eb87b369b6873a2b153bb7dfc1bdd38036a494cf5"
+    },
+    {
+      "kind": "game_ui_icon",
+      "source": "AzurPromiliaJP_Data/resources.assets",
+      "name": "arrow-forward-outline",
+      "object_id": 224,
+      "output": "public/assets/ui/icons/icon_external.png",
+      "size_px": [
+        64,
+        64
+      ],
+      "bytes": 727,
+      "output_sha256": "b3fcae9c0fc42e03cc0111a54a4e44069bcfa623242327ba3c93ca7c4a9411ec"
+    },
+    {
+      "kind": "game_ui_icon",
+      "source": "AzurPromiliaJP_Data/resources.assets",
+      "name": "outline_folder_white_48dp",
+      "object_id": 243,
+      "output": "public/assets/ui/icons/icon_folder.png",
+      "size_px": [
+        64,
+        64
+      ],
+      "bytes": 690,
+      "output_sha256": "c8edcc4de25e2a7cb1908d9d671185b09eb19fbfc9ff792cbe0a78e471e5e02f"
+    },
+    {
+      "kind": "game_ui_icon",
+      "source": "AzurPromiliaJP_Data/resources.assets",
+      "name": "ys_device_web",
+      "object_id": 206,
+      "output": "public/assets/ui/icons/icon_globe.png",
+      "size_px": [
+        64,
+        64
+      ],
+      "bytes": 945,
+      "output_sha256": "4d29faebdeba2f3a7fba82cd18e4913628afc9bcd1d1d460003443ce2e77c3d9"
+    },
+    {
+      "kind": "game_ui_icon",
+      "asset": "Assets/Arts/UI/Page/Common/tex_common_icon_lock_unlock_01.png",
+      "object_id": -1117009948959545839,
+      "output": "public/assets/ui/icons/icon_guide.png",
+      "size_px": [
+        64,
+        64
+      ],
+      "bytes": 2246,
+      "output_sha256": "fe2b3b580107a960c5a3b6000d738dcf86fa8a18edf2e6ca8b1799492d643065"
+    },
+    {
+      "kind": "game_ui_icon",
+      "asset": "Assets/Arts/UI/Page/BattleSettle/tex_battlefailed_icon_home.png",
+      "object_id": 3605441700791508448,
+      "output": "public/assets/ui/icons/icon_home.png",
+      "size_px": [
+        64,
+        64
+      ],
+      "bytes": 2975,
+      "output_sha256": "f0c39707182b5fb8986ee4ca3180334aec8f834d813da4c6eccc3464336972a1"
+    },
+    {
+      "kind": "game_ui_icon",
+      "asset": "Assets/Arts/UI/Page/BSCommon/tex_common_btn_help01.png",
+      "object_id": -312459398896221671,
+      "output": "public/assets/ui/icons/icon_info.png",
+      "size_px": [
+        64,
+        64
+      ],
+      "bytes": 2210,
+      "output_sha256": "c315677c56667fe4d1fd218b5e24344f2e22ba7f85880f6f2e6fbfbd5a57f684"
+    },
+    {
+      "kind": "game_ui_icon",
+      "asset": "Assets/Arts/UI/Page/Mail/tex_mail_icon_weidu.png",
+      "object_id": -5506495119361896423,
+      "output": "public/assets/ui/icons/icon_notice.png",
+      "size_px": [
+        64,
+        64
+      ],
+      "bytes": 2851,
+      "output_sha256": "c1a6cee9457cf099d14790ee1906ed4339fd30865bf831edad1fffa1e52a365d"
+    },
+    {
+      "kind": "game_ui_icon",
+      "asset": "Assets/Arts/UI/Page/FormationPage/tex_common_btn_refresh.png",
+      "object_id": -5287456932581706889,
+      "output": "public/assets/ui/icons/icon_refresh.png",
+      "size_px": [
+        64,
+        64
+      ],
+      "bytes": 3240,
+      "output_sha256": "e7bf74ac90c78059022a81d4ec0f0302db8d0c37bd7e555cb5c6c9d67760f6a1"
+    },
+    {
+      "kind": "game_ui_icon",
+      "asset": "Assets/Arts/UI/Page/Common/tex_common_btn_return_2.png",
+      "object_id": 2670992844253514311,
+      "output": "public/assets/ui/icons/icon_restore.png",
+      "size_px": [
+        64,
+        64
+      ],
+      "bytes": 1593,
+      "output_sha256": "da6fee1a00bb0b565cfab4a8da11121c3b16c41746b5a152382522c86e00abb8"
+    },
+    {
+      "kind": "game_ui_icon",
+      "asset": "Assets/Arts/UI/Page/BSCommon/tex_common_icon_lock03.png",
+      "object_id": -643666748577156987,
+      "output": "public/assets/ui/icons/icon_shield.png",
+      "size_px": [
+        64,
+        64
+      ],
+      "bytes": 692,
+      "output_sha256": "e5db32de21c3eacb4edbc23d887ee4da079ff16d56098fcf7467a73330ab0dad"
+    },
+    {
+      "kind": "game_ui_icon",
+      "asset": "Assets/Arts/UI/Page/Common/Effect/tex_common_star_01.png",
+      "object_id": -5044089813567962335,
+      "output": "public/assets/ui/icons/icon_sparkle.png",
+      "size_px": [
+        64,
+        64
+      ],
+      "bytes": 950,
+      "output_sha256": "4e2480c8bc1260c8e1a8996b7b2f6fb2ff5758bbb82a045c7140b197d9a1d969"
+    },
+    {
+      "kind": "game_ui_icon",
+      "asset": "Assets/Arts/UI/Page/Common/tex_common_icon_star01.png",
+      "object_id": 7293476796949458137,
+      "output": "public/assets/ui/icons/icon_star.png",
+      "size_px": [
+        64,
+        64
+      ],
+      "bytes": 2224,
+      "output_sha256": "1278027ceb4fa9456fa740a8340449514c7460ec06cf01ed84a32dac129c88ae"
+    },
+    {
+      "kind": "game_ui_icon",
+      "asset": "Assets/Arts/UI/Page/CommonBg/tex_common_icon_warning.png",
+      "object_id": -7270893019578931271,
+      "output": "public/assets/ui/icons/icon_warning.png",
+      "size_px": [
+        64,
+        64
+      ],
+      "bytes": 2159,
+      "output_sha256": "e0928de272a0aad07831a6663bda2f7f4915074e9315caedf22ea7795c96e073"
+    },
+    {
+      "kind": "game_ui_icon",
+      "source": "AzurPromiliaJP_Data/resources.assets",
+      "name": "net_status_good",
+      "object_id": 161,
+      "output": "public/assets/ui/icons/icon_wifi.png",
+      "size_px": [
+        64,
+        64
+      ],
+      "bytes": 1687,
+      "output_sha256": "e5cd14f500c930d28fe2514e6f5dd21067725bbd51e929386be9180c99cf574f"
+    },
+    {
+      "kind": "web_font",
+      "output": "public/assets/fonts/be-vietnam-pro-400-latin-ext.woff2",
+      "bytes": 13056,
+      "output_sha256": "f7a2811e471c2973a1179ce39da3ad6bb8082381aa8d1535ccfcbc3d6d78a052"
+    },
+    {
+      "kind": "web_font",
+      "output": "public/assets/fonts/be-vietnam-pro-400-latin.woff2",
+      "bytes": 21168,
+      "output_sha256": "03d1b589cff172e1a670b3573e731d3380bc326f80cf83b0d3504e3188e2e074"
+    },
+    {
+      "kind": "web_font",
+      "output": "public/assets/fonts/be-vietnam-pro-400-vietnamese.woff2",
+      "bytes": 11532,
+      "output_sha256": "dc085e2fba3414e5c5bf1e6172f921a9f81c5859946a4ed3d63c1e470d96a9e2"
+    },
+    {
+      "kind": "web_font",
+      "output": "public/assets/fonts/be-vietnam-pro-500-latin-ext.woff2",
+      "bytes": 13548,
+      "output_sha256": "947d592eb7676914507ff68fc11fcf2cfdecd6ebaf0fa2af6047f66a63ea7d0f"
+    },
+    {
+      "kind": "web_font",
+      "output": "public/assets/fonts/be-vietnam-pro-500-latin.woff2",
+      "bytes": 21892,
+      "output_sha256": "b621f77d35f777023aa11ca524462d511b4b28a813adbc0e9d15a10fc61dfe4e"
+    },
+    {
+      "kind": "web_font",
+      "output": "public/assets/fonts/be-vietnam-pro-500-vietnamese.woff2",
+      "bytes": 12172,
+      "output_sha256": "86341610cbe907eecf461c9159c168d5efb52bb1a33963813a08f520555d8e66"
+    },
+    {
+      "kind": "web_font",
+      "output": "public/assets/fonts/be-vietnam-pro-600-latin-ext.woff2",
+      "bytes": 13608,
+      "output_sha256": "20cc75daeaaaa0fa8af2b616b2de2b2900f0ce14ae8e9faa47d272cedd93827f"
+    },
+    {
+      "kind": "web_font",
+      "output": "public/assets/fonts/be-vietnam-pro-600-latin.woff2",
+      "bytes": 22032,
+      "output_sha256": "9503dec2a7c532c8331e9600bcafea287a4fd208573b8668d85ab8d8de1863c7"
+    },
+    {
+      "kind": "web_font",
+      "output": "public/assets/fonts/be-vietnam-pro-600-vietnamese.woff2",
+      "bytes": 12176,
+      "output_sha256": "97658c6f9a384f29a3005c3d96e2a0d1c810192cf68979071c290f5a377a9f99"
+    },
+    {
+      "kind": "web_font",
+      "output": "public/assets/fonts/be-vietnam-pro-700-latin-ext.woff2",
+      "bytes": 13852,
+      "output_sha256": "33d57e5bd840b03921568e08d2be1082d453e55f1ba55f421e41a1aa54e12601"
+    },
+    {
+      "kind": "web_font",
+      "output": "public/assets/fonts/be-vietnam-pro-700-latin.woff2",
+      "bytes": 22152,
+      "output_sha256": "a193dd87699bd2e18ddf72dc271493ea82a23dad9f5c334d9f2a257b1e05fc30"
+    },
+    {
+      "kind": "web_font",
+      "output": "public/assets/fonts/be-vietnam-pro-700-vietnamese.woff2",
+      "bytes": 12468,
+      "output_sha256": "4f58af2d1c3e28a9ba14c51c82db2751d78344b75bdcb34de24a1031ebe59da6"
+    },
+    {
+      "kind": "web_font",
+      "output": "public/assets/fonts/be-vietnam-pro-800-latin-ext.woff2",
+      "bytes": 13752,
+      "output_sha256": "85a2008e6d5f2381a076d36d38771957b118683d0fff3029844737aff6b96a10"
+    },
+    {
+      "kind": "web_font",
+      "output": "public/assets/fonts/be-vietnam-pro-800-latin.woff2",
+      "bytes": 22320,
+      "output_sha256": "7c5d0871188c09339a6eb46948420ed9b11f3d06ea3ff1c5d1cf41b06a3504e7"
+    },
+    {
+      "kind": "web_font",
+      "output": "public/assets/fonts/be-vietnam-pro-800-vietnamese.woff2",
+      "bytes": 12404,
+      "output_sha256": "26b241d1d5f489c8a65c1a3c4cdcdb48dd114a9ed7e0c0180182191f087cbe96"
+    },
+    {
+      "kind": "web_font",
+      "output": "public/assets/fonts/fonts.css",
+      "bytes": 5938,
+      "output_sha256": "16a06a85f559d7941d1417f653d23b2fa246c30a46383a31866c31fcd799fb35"
+    }
+  ]
+}

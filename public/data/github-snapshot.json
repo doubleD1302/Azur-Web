@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "repository": "Airbone2107/AzurPromiliaVietnameseTranslation",
+  "syncedAt": "2026-12-04T05:51:31.359Z",
+  "latest": {
+    "tag": "v1.1.1.2",
+    "version": "1.1.1.2",
+    "name": "1.1.1.2",
+    "htmlUrl": "https://github.com/Airbone2107/AzurPromiliaVietnameseTranslation/releases/tag/v1.1.1.2",
+    "publishedAt": "2026-12-03T21:14:19Z",
+    "body": "Android Local ADB Launcher đồng bộ PC **v1.1.1.2** (`03/12/2026 #36` · RES `3330234`):\n\n- Đầy đủ 76.351 chuỗi dịch (25.220 dòng thoại 130%), 3.567/3.573 chữ tĩnh UI và 4 bộ font UVN Vân đồng nhất (`sdf_a00`/`sdf_b00`).\n- Bổ sung đủ 41 prefab bố cục UI (thêm `pageSatiety`, `pageElementalRestraint`, `cellFormationHud`, `pageWearPet`, `moduleSelectPet`…).\n- Tối ưu gói `.xorp` in-place giảm dung lượng APK xuống 64,7 MiB, hỗ trợ cài & khôi phục gốc 30 tệp đảo ngược 2 chiều.",
+    "resVersion": "3330234",
+    "apk": {
+      "name": "AzurPromilia-LocalADB-v1.1.1.2.apk",
+      "size": 67847128,
+      "downloadUrl": "https://github.com/Airbone2107/AzurPromiliaVietnameseTranslation/releases/download/v1.1.1.2/AzurPromilia-LocalADB-v1.1.1.2.apk",
+      "sha256": "c0d27b635d8ac252b897738dfa73591e0501449e5032756ee637120bc207009c",
+      "downloadCount": 2,
+      "updatedAt": "2026-12-03T21:14:15Z"
+    },
+    "pack": {
+      "name": "AzurPromilia-Android-RES3330234.azurvh",
+      "size": 51311931,
+      "downloadUrl": "https://github.com/Airbone2107/AzurPromiliaVietnameseTranslation/releases/download/v1.1.1.2/AzurPromilia-Android-RES3330234.azurvh",
+      "sha256": "fb6b430c6d5d08b92bfd60dc1a7efd86d136ebe8bce5aa02275f243968b07e90",
+      "downloadCount": 1,
+      "updatedAt": "2026-12-03T21:14:03Z"
+    },
+    "totalDownloads": 3
+  },
+  "releases": [
+    {
+      "tag": "v1.1.1.2",
+      "version": "1.1.1.2",
+      "name": "1.1.1.2",
+      "htmlUrl": "https://github.com/Airbone2107/AzurPromiliaVietnameseTranslation/releases/tag/v1.1.1.2",
+      "publishedAt": "2026-12-03T21:14:19Z",
+      "body": "Android Local ADB Launcher đồng bộ PC **v1.1.1.2** (`03/12/2026 #36` · RES `3330234`):\n\n- Đầy đủ 76.351 chuỗi dịch (25.220 dòng thoại 130%), 3.567/3.573 chữ tĩnh UI và 4 bộ font UVN Vân đồng nhất (`sdf_a00`/`sdf_b00`).\n- Bổ sung đủ 41 prefab bố cục UI (thêm `pageSatiety`, `pageElementalRestraint`, `cellFormationHud`, `pageWearPet`, `moduleSelectPet`…).\n- Tối ưu gói `.xorp` in-place giảm dung lượng APK xuống 64,7 MiB, hỗ trợ cài & khôi phục gốc 30 tệp đảo ngược 2 chiều.",
+      "resVersion": "3330234",
+      "apk": {
+        "name": "AzurPromilia-LocalADB-v1.1.1.2.apk",
+        "size": 67847128,
+        "downloadUrl": "https://github.com/Airbone2107/AzurPromiliaVietnameseTranslation/releases/download/v1.1.1.2/AzurPromilia-LocalADB-v1.1.1.2.apk",
+        "sha256": "c0d27b635d8ac252b897738dfa73591e0501449e5032756ee637120bc207009c",
+        "downloadCount": 2,
+        "updatedAt": "2026-12-03T21:14:15Z"
+      },
+      "pack": {
+        "name": "AzurPromilia-Android-RES3330234.azurvh",
+        "size": 51311931,
+        "downloadUrl": "https://github.com/Airbone2107/AzurPromiliaVietnameseTranslation/releases/download/v1.1.1.2/AzurPromilia-Android-RES3330234.azurvh",
+        "sha256": "fb6b430c6d5d08b92bfd60dc1a7efd86d136ebe8bce5aa02275f243968b07e90",
+        "downloadCount": 1,
+        "updatedAt": "2026-12-03T21:14:03Z"
+      },
+      "totalDownloads": 3
+    },
+    {
+      "tag": "v1.1.0.1",
+      "version": "1.1.0.1",
+      "name": "1.1.0.1",
+      "htmlUrl": "https://github.com/Airbone2107/AzurPromiliaVietnameseTranslation/releases/tag/v1.1.0.1",
+      "publishedAt": "2026-11-29T14:36:52Z",
+      "body": "Android Local ADB Launcher đồng bộ PC **v1.1.0.1** (RES `3283938`):\n\n- Đầy đủ 76.203 chuỗi dịch (thoại 130%), 3.137 chữ tĩnh UI, 34 prefab bố cục và font UVN Vân đồng nhất (`sdf_a00`/`sdf_b00`).\n- Sửa lỗi `E-VER-CHANGED`, sửa banner đỏ giả khi đang cài và tối ưu lối tắt **Azur VH**.\n- Hỗ trợ cài đặt & khôi phục bản gốc 2 chiều an toàn.\r\n",
+      "resVersion": "3283938",
+      "apk": {
+        "name": "AzurPromilia-LocalADB-v1.1.0.1.apk",
+        "size": 109182408,
+        "downloadUrl": "https://github.com/Airbone2107/AzurPromiliaVietnameseTranslation/releases/download/v1.1.0.1/AzurPromilia-LocalADB-v1.1.0.1.apk",
+        "sha256": "5145de0b4d3a0217bed99cc63a3c727cc68b4039de918eb71c8561f923d47930",
+        "downloadCount": 2,
+        "updatedAt": "2026-11-29T14:36:50Z"
+      },
+      "pack": {
+        "name": "AzurPromilia-Android-RES3283938.azurvh",
+        "size": 92645986,
+        "downloadUrl": "https://github.com/Airbone2107/AzurPromiliaVietnameseTranslation/releases/download/v1.1.0.1/AzurPromilia-Android-RES3283938.azurvh",
+        "sha256": "e8b268fdf9829a50e106787c38449f5e4e753ae261b9c554c4497457e70dd351",
+        "downloadCount": 2,
+        "updatedAt": "2026-11-29T14:36:48Z"
+      },
+      "totalDownloads": 4
+    }
+  ],
+  "announcements": [
+    {
+      "id": "AZUR-LOCAL-008",
+      "title": "Cập nhật Việt hoá v1.1.1.2 (RES 3330234)",
+      "date": "2026-12-04",
+      "body": "Đồng bộ 100% với bản Launcher PC v1.1.1.2 (03/12/2026 #36) cho Android RES 3330234: 76.351 chuỗi dịch (25.220 dòng thoại 130%), 3.567/3.573 chữ tĩnh UI, 41 prefab bố cục giao diện (thêm 7 prefab mới gồm pageSatiety, pageElementalRestraint, cellFormationHud, pageWearPet, moduleSelectPet...) và 4 bộ font UVN Vân chuẩn Android. Tối ưu gói .xorp in-place nhẹ gọn hơn và hỗ trợ khôi phục gốc 30 tệp đảo ngược 2 chiều an toàn.",
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "AZUR-LOCAL-007",
+      "title": "Cập nhật Việt hoá v1.1.0.1 (RES 3283938)",
+      "date": "2026-11-29",
+      "body": "Đồng bộ 100% với bản Launcher PC v1.1.0.1 (29/11/2026 #15): 76.203 chuỗi dịch kèm cỡ chữ thoại 130%, 4 bộ font UVN Vân chuẩn Android + xử lý đồng nhất bảng sdf_a00/sdf_b00 không trộn font, 3.137 chữ tĩnh UI và 34 prefab bố cục giao diện. Hỗ trợ cài và khôi phục bản gốc 26 tệp đảo ngược 2 chiều an toàn.",
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "AZUR-LOCAL-006",
+      "title": "24 nhân vật Hero pixel động & Icon riêng biệt",
+      "date": "2026-11-29",
+      "body": "Đã làm mới toàn bộ giao diện với 24 nhân vật Hero pixel chính thức (240 frame Idle + Walk khi chạm), nút bấm trích trực tiếp từ game và tách biệt hoàn toàn icon App Launcher (nhân vật kính phi công) với lối tắt vào game Azur VH.",
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "AZUR-LOCAL-005",
+      "title": "Lối tắt Azur VH & Hộp thoại nâng cấp mới",
+      "date": "2026-11-29",
+      "body": "Thiết kế lại toàn bộ hộp thoại xác nhận cài đặt, khôi phục gốc, kết nối Local ADB và bảng thông báo theo khung Azur Promilia đồng bộ. Hộp thoại gợi ý lối tắt luôn đóng nhanh được và có tuỳ chọn tắt nhắc trong 24 giờ.",
+      "platforms": [
+        "android"
+      ]
+    }
+  ],
+  "noticeVersion": "1.1.1.2",
+  "official": {
+    "gamePackage": "com.Yostar.AzurpromiliaJP",
+    "clientVersion": "1.0.0",
+    "resourceVersion": "3330234"
+  }
+}
