@@ -1,34 +1,60 @@
 {
   "schema": 1,
   "repository": "Airbone2107/AzurPromiliaVietnameseTranslation",
-  "syncedAt": "2026-12-09T17:40:34.854Z",
+  "syncedAt": "2026-12-17T09:16:30.503Z",
   "latest": {
-    "tag": "v1.1.1.10.1",
-    "version": "1.1.1.10.1",
-    "name": "1.1.1.10.1",
-    "htmlUrl": "https://github.com/Airbone2107/AzurPromiliaVietnameseTranslation/releases/tag/v1.1.1.10.1",
-    "publishedAt": "2026-12-09T17:39:49Z",
-    "body": "Bản vá Android Local ADB Launcher **v1.1.1.10.1** (code 11 · giữ nguyên gói Việt hoá v1.1.1.10 / RES `3421683`):\n\n- Khắc phục triệt để lỗi **`E-FILE-CHANGED`** khi game tự cập nhật đè lên bản Việt hoá cũ (ví dụ `v1.1.1.9` → RES `3421683`): tự động đồng bộ lại đúng tệp gốc chuẩn SHA-256 từ Yostar CDN trước khi cài.\n- Khắc phục lỗi **`E-VER-CHANGED`** khi bấm Khôi phục gốc sau khi game đã cập nhật phiên bản tài nguyên mới.\n- Giữ nguyên chữ ký số để người dùng đang dùng v1.1.1.10 tự cập nhật trực tiếp ngay trong ứng dụng.",
-    "resVersion": "3421683",
+    "tag": "v1.1.1.14",
+    "version": "1.1.1.14",
+    "name": "1.1.1.14",
+    "htmlUrl": "https://github.com/Airbone2107/AzurPromiliaVietnameseTranslation/releases/tag/v1.1.1.14",
+    "publishedAt": "2026-12-17T09:16:07Z",
+    "body": "Android Local ADB Launcher đồng bộ trọn bộ bản Việt hóa PC **v1.1.1.14** (`17/12/2026 #62` · Android RES `3510736` / `35107083`):\n\n- **72.526 chuỗi dịch** trong `VStringPool` kèm định dạng 27.274 dòng thoại cỡ chữ 130%, **3.139 chữ tĩnh UI** và 4 bộ font **UVN Vân** đồng nhất (`sdf_a00`/`sdf_b00` không lỗi dấu).\n- **46 prefab bố cục UI** chuẩn màn hình mobile, tự tải bổ sung 5 gói mở rộng từ Yostar CDN cho máy dùng gói Cơ bản (Basic).\n- Nâng cấp lõi Launcher hỗ trợ độc lập 2 hot-slot tài nguyên mới của Yostar (`default_package` `3510736` + `raw_base_package` `35107083`), giữ nguyên chữ ký số để cập nhật trực tiếp ngay trong ứng dụng và khôi phục gốc **31/31 tệp** đảo ngược 2 chiều an toàn.\r\n",
+    "resVersion": "3510736",
     "apk": {
-      "name": "AzurPromilia-LocalADB-v1.1.1.10.1.apk",
-      "size": 68908530,
-      "downloadUrl": "https://github.com/Airbone2107/AzurPromiliaVietnameseTranslation/releases/download/v1.1.1.10.1/AzurPromilia-LocalADB-v1.1.1.10.1.apk",
-      "sha256": "4cd966bd8d621bfff6cd335e7bb7c52cd883241ec56866d7caaae1789a1922cc",
+      "name": "AzurPromilia-LocalADB-v1.1.1.14.apk",
+      "size": 69217186,
+      "downloadUrl": "https://github.com/Airbone2107/AzurPromiliaVietnameseTranslation/releases/download/v1.1.1.14/AzurPromilia-LocalADB-v1.1.1.14.apk",
+      "sha256": "b2327721fd6749e09b3b76e864f90fbe62e9fe86aa0ac9e0b1a917ec0d76608e",
       "downloadCount": 0,
-      "updatedAt": "2026-12-09T17:39:48Z"
+      "updatedAt": "2026-12-17T09:16:06Z"
     },
     "pack": {
-      "name": "AzurPromilia-Android-RES3421683.azurvh",
-      "size": 52342561,
-      "downloadUrl": "https://github.com/Airbone2107/AzurPromiliaVietnameseTranslation/releases/download/v1.1.1.10.1/AzurPromilia-Android-RES3421683.azurvh",
-      "sha256": "50db346df2ea1543be64e28a7481b987b6265f1cf0329217862314a5fa6d6936",
+      "name": "AzurPromilia-Android-RES3510736.azurvh",
+      "size": 52648082,
+      "downloadUrl": "https://github.com/Airbone2107/AzurPromiliaVietnameseTranslation/releases/download/v1.1.1.14/AzurPromilia-Android-RES3510736.azurvh",
+      "sha256": "10aea6a266cebea0571d34945e3399048850827e027156e93ea50f969e8e6b23",
       "downloadCount": 0,
-      "updatedAt": "2026-12-09T17:39:44Z"
+      "updatedAt": "2026-12-17T09:15:58Z"
     },
     "totalDownloads": 0
   },
   "releases": [
+    {
+      "tag": "v1.1.1.14",
+      "version": "1.1.1.14",
+      "name": "1.1.1.14",
+      "htmlUrl": "https://github.com/Airbone2107/AzurPromiliaVietnameseTranslation/releases/tag/v1.1.1.14",
+      "publishedAt": "2026-12-17T09:16:07Z",
+      "body": "Android Local ADB Launcher đồng bộ trọn bộ bản Việt hóa PC **v1.1.1.14** (`17/12/2026 #62` · Android RES `3510736` / `35107083`):\n\n- **72.526 chuỗi dịch** trong `VStringPool` kèm định dạng 27.274 dòng thoại cỡ chữ 130%, **3.139 chữ tĩnh UI** và 4 bộ font **UVN Vân** đồng nhất (`sdf_a00`/`sdf_b00` không lỗi dấu).\n- **46 prefab bố cục UI** chuẩn màn hình mobile, tự tải bổ sung 5 gói mở rộng từ Yostar CDN cho máy dùng gói Cơ bản (Basic).\n- Nâng cấp lõi Launcher hỗ trợ độc lập 2 hot-slot tài nguyên mới của Yostar (`default_package` `3510736` + `raw_base_package` `35107083`), giữ nguyên chữ ký số để cập nhật trực tiếp ngay trong ứng dụng và khôi phục gốc **31/31 tệp** đảo ngược 2 chiều an toàn.\r\n",
+      "resVersion": "3510736",
+      "apk": {
+        "name": "AzurPromilia-LocalADB-v1.1.1.14.apk",
+        "size": 69217186,
+        "downloadUrl": "https://github.com/Airbone2107/AzurPromiliaVietnameseTranslation/releases/download/v1.1.1.14/AzurPromilia-LocalADB-v1.1.1.14.apk",
+        "sha256": "b2327721fd6749e09b3b76e864f90fbe62e9fe86aa0ac9e0b1a917ec0d76608e",
+        "downloadCount": 0,
+        "updatedAt": "2026-12-17T09:16:06Z"
+      },
+      "pack": {
+        "name": "AzurPromilia-Android-RES3510736.azurvh",
+        "size": 52648082,
+        "downloadUrl": "https://github.com/Airbone2107/AzurPromiliaVietnameseTranslation/releases/download/v1.1.1.14/AzurPromilia-Android-RES3510736.azurvh",
+        "sha256": "10aea6a266cebea0571d34945e3399048850827e027156e93ea50f969e8e6b23",
+        "downloadCount": 0,
+        "updatedAt": "2026-12-17T09:15:58Z"
+      },
+      "totalDownloads": 0
+    },
     {
       "tag": "v1.1.1.10.1",
       "version": "1.1.1.10.1",
@@ -42,7 +68,7 @@
         "size": 68908530,
         "downloadUrl": "https://github.com/Airbone2107/AzurPromiliaVietnameseTranslation/releases/download/v1.1.1.10.1/AzurPromilia-LocalADB-v1.1.1.10.1.apk",
         "sha256": "4cd966bd8d621bfff6cd335e7bb7c52cd883241ec56866d7caaae1789a1922cc",
-        "downloadCount": 0,
+        "downloadCount": 82,
         "updatedAt": "2026-12-09T17:39:48Z"
       },
       "pack": {
@@ -50,10 +76,10 @@
         "size": 52342561,
         "downloadUrl": "https://github.com/Airbone2107/AzurPromiliaVietnameseTranslation/releases/download/v1.1.1.10.1/AzurPromilia-Android-RES3421683.azurvh",
         "sha256": "50db346df2ea1543be64e28a7481b987b6265f1cf0329217862314a5fa6d6936",
-        "downloadCount": 0,
+        "downloadCount": 29,
         "updatedAt": "2026-12-09T17:39:44Z"
       },
-      "totalDownloads": 0
+      "totalDownloads": 111
     },
     {
       "tag": "v1.1.1.10",
@@ -68,7 +94,7 @@
         "size": 68904366,
         "downloadUrl": "https://github.com/Airbone2107/AzurPromiliaVietnameseTranslation/releases/download/v1.1.1.10/AzurPromilia-LocalADB-v1.1.1.10.apk",
         "sha256": "8d1d66c6e59df1aa41a17d5601f9085e08a2636935ba694920f128e92f08bb7e",
-        "downloadCount": 41,
+        "downloadCount": 42,
         "updatedAt": "2026-12-09T01:29:56Z"
       },
       "pack": {
@@ -76,10 +102,10 @@
         "size": 52342561,
         "downloadUrl": "https://github.com/Airbone2107/AzurPromiliaVietnameseTranslation/releases/download/v1.1.1.10/AzurPromilia-Android-RES3421683.azurvh",
         "sha256": "28a7d70974bd37aa2d520d202b78c84c5cf567c91cc6407780ec7038167b54c3",
-        "downloadCount": 39,
+        "downloadCount": 40,
         "updatedAt": "2026-12-09T01:29:48Z"
       },
-      "totalDownloads": 80
+      "totalDownloads": 82
     },
     {
       "tag": "v1.1.1.9",
@@ -188,6 +214,15 @@
   ],
   "announcements": [
     {
+      "id": "AZUR-LOCAL-013",
+      "title": "Cập nhật Việt hoá v1.1.1.14 (RES 3510736 · 35107083)",
+      "date": "2026-12-17",
+      "body": "Đồng bộ trọn bộ bản dịch mới nhất từ Launcher PC v1.1.1.14 (17/12/2026 #62) cho bản game Android mới nhất (default RES 3510736 · raw RES 35107083): 72.526 chuỗi thoại/nội dung (tự định dạng 27.274 dòng thoại 130%), 3.139 chữ tĩnh giao diện, 46 màn hình UI bố cục chuẩn mobile và 4 bộ font UVN Vân đầy đủ dấu tiếng Việt.\n\nNâng cấp lõi Launcher hỗ trợ đầy đủ phiên bản hotfix tách riêng giữa default_package (3510736) và raw_base_package (35107083) của Yostar, giữ nguyên chữ ký số để cập nhật trực tiếp ngay trong ứng dụng và tự đồng bộ bản gốc chuẩn từ Yostar CDN khi game cập nhật đè hoặc thiếu gói mở rộng.",
+      "platforms": [
+        "android"
+      ]
+    },
+    {
       "id": "AZUR-LOCAL-012",
       "title": "Sửa lỗi E-FILE-CHANGED & E-VER-CHANGED khi cập nhật game (v1.1.1.10.1)",
       "date": "2026-12-10",
@@ -260,10 +295,10 @@
       ]
     }
   ],
-  "noticeVersion": "1.1.1.10.1",
+  "noticeVersion": "1.1.1.14",
   "official": {
     "gamePackage": "com.Yostar.AzurpromiliaJP",
     "clientVersion": "1.0.0",
-    "resourceVersion": "3421683"
+    "resourceVersion": "3510736"
   }
 }
