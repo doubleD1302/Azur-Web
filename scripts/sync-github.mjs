@@ -62,10 +62,11 @@ async function main() {
   const releases = parseReleaseList(releasesRaw, sums);
   if (!releases.length) throw new Error('No release with a Local ADB APK found');
 
-  const plainHeaders = { 'User-Agent': headers['User-Agent'] };
+  const plainHeaders = { 'User-Agent': headers['User-Agent'], 'Cache-Control': 'no-cache' };
+  const cb = `?t=${Date.now()}`;
   const [noticesRaw, officialRaw] = await Promise.all([
-    getJson(RAW_NOTICES_URL, plainHeaders).catch(() => null),
-    getJson(RAW_OFFICIAL_URL, plainHeaders).catch(() => null),
+    getJson(`${RAW_NOTICES_URL}${cb}`, plainHeaders).catch(() => null),
+    getJson(`${RAW_OFFICIAL_URL}${cb}`, plainHeaders).catch(() => null),
   ]);
   const notices = parseAnnouncements(noticesRaw);
 

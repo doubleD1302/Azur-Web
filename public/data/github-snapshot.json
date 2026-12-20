@@ -1,34 +1,60 @@
 {
   "schema": 1,
   "repository": "Airbone2107/AzurPromiliaVietnameseTranslation",
-  "syncedAt": "2026-12-18T03:24:07.301Z",
+  "syncedAt": "2026-12-20T05:26:45.361Z",
   "latest": {
-    "tag": "v1.1.1.15.1",
-    "version": "1.1.1.15.1",
-    "name": "1.1.1.15.1",
-    "htmlUrl": "https://github.com/Airbone2107/AzurPromiliaVietnameseTranslation/releases/tag/v1.1.1.15.1",
-    "publishedAt": "2026-12-18T03:23:39Z",
-    "body": "Android Local ADB Launcher **v1.1.1.15.1** (`versionCode 14` · giữ nguyên gói Việt hóa PC `v1.1.1.15` / Android RES `3510736` · `35107084`):\n\n- **Mở khoá mục Ủng hộ** với mã QR **MoMo · VietQR (Napas 247)** của `NGUYEN DUC DAT`, hỗ trợ chạm phóng to mã QR, lưu ảnh QR thẳng vào Thư viện ảnh, mở nhanh ứng dụng MoMo và sao chép mã VietQR.\n- **Bảng Lời cám ơn tự động**: tự cập nhật **Tên người gửi**, **Số tiền** và **Thời gian** theo thời gian thực qua Google Apps Script + Google Sheet (tự lọc và ẩn lời nhắn chuyển khoản chống spam, tự che SĐT, hỗ trợ xem **Mới nhất** & **Bảng vàng** và lưu cache xem khi ngoại tuyến).\n- Giữ nguyên chữ ký số để cập nhật trực tiếp ngay trong ứng dụng cùng trọn bộ **31/31 tệp** Việt hóa đảo ngược 2 chiều an toàn.",
-    "resVersion": "3510736",
+    "tag": "v1.2.0",
+    "version": "1.2.0",
+    "name": "1.2.0",
+    "htmlUrl": "https://github.com/Airbone2107/AzurPromiliaVietnameseTranslation/releases/tag/v1.2.0",
+    "publishedAt": "2026-12-20T05:24:54Z",
+    "body": "Android Local ADB Launcher đồng bộ trọn bộ bản Việt hóa PC **v1.2.0** (`18/12/2026 #65` · Android RES `3538220` / `35381905` · `versionCode 15`):\n\n- **72.526 chuỗi dịch** trong `VStringPool` (`gughsyehzo7jaeydu3kw.r`, `raw_base_package` `35381905`) kèm định dạng 27.274 dòng thoại cỡ chữ 130%, **3.139 chữ tĩnh UI** và 4 bộ font **UVN Vân** đồng nhất (`sdf_a00`/`sdf_b00` không lỗi dấu).\n- **46 prefab bố cục UI** chuẩn màn hình mobile (`default_package` `3538220`), tự tải bổ sung 5 gói mở rộng từ Yostar CDN cho máy dùng gói Cơ bản (Basic).\n- Giữ trọn tính năng tab **Ủng hộ (MoMo · VietQR Napas 247)** & **Bảng Lời cám ơn tự động**, giữ nguyên chữ ký số để cập nhật trực tiếp ngay trong ứng dụng, tự đồng bộ bản gốc chuẩn từ Yostar CDN khi game cập nhật đè và khôi phục gốc **31/31 tệp** đảo ngược 2 chiều an toàn.\n",
+    "resVersion": "3538220",
     "apk": {
-      "name": "AzurPromilia-LocalADB-v1.1.1.15.1.apk",
-      "size": 69366957,
-      "downloadUrl": "https://github.com/Airbone2107/AzurPromiliaVietnameseTranslation/releases/download/v1.1.1.15.1/AzurPromilia-LocalADB-v1.1.1.15.1.apk",
-      "sha256": "a980e924e73a8b5ce434cf7beaa36c683c978c2b918926144f6af071cc56440e",
+      "name": "AzurPromilia-LocalADB-v1.2.0.apk",
+      "size": 69366813,
+      "downloadUrl": "https://github.com/Airbone2107/AzurPromiliaVietnameseTranslation/releases/download/v1.2.0/AzurPromilia-LocalADB-v1.2.0.apk",
+      "sha256": "94627dbce3ad8f965ec7573e4cebfb166163d7cf4fd124577cb1c6c9481076d2",
       "downloadCount": 0,
-      "updatedAt": "2026-12-18T03:23:37Z"
+      "updatedAt": "2026-12-20T05:24:53Z"
     },
     "pack": {
-      "name": "AzurPromilia-Android-RES3510736.azurvh",
-      "size": 52651624,
-      "downloadUrl": "https://github.com/Airbone2107/AzurPromiliaVietnameseTranslation/releases/download/v1.1.1.15.1/AzurPromilia-Android-RES3510736.azurvh",
-      "sha256": "5cb684ab0246613aec25b47804745480a1cc9f49a7dc6404ff7c9dd306122595",
+      "name": "AzurPromilia-Android-RES3538220.azurvh",
+      "size": 52651306,
+      "downloadUrl": "https://github.com/Airbone2107/AzurPromiliaVietnameseTranslation/releases/download/v1.2.0/AzurPromilia-Android-RES3538220.azurvh",
+      "sha256": "a4a61e52a5eb9c5ac65671a6761e63aae6b86ff99ca7e4abfd44d4369c7530e4",
       "downloadCount": 0,
-      "updatedAt": "2026-12-18T03:23:28Z"
+      "updatedAt": "2026-12-20T05:24:52Z"
     },
     "totalDownloads": 0
   },
   "releases": [
+    {
+      "tag": "v1.2.0",
+      "version": "1.2.0",
+      "name": "1.2.0",
+      "htmlUrl": "https://github.com/Airbone2107/AzurPromiliaVietnameseTranslation/releases/tag/v1.2.0",
+      "publishedAt": "2026-12-20T05:24:54Z",
+      "body": "Android Local ADB Launcher đồng bộ trọn bộ bản Việt hóa PC **v1.2.0** (`18/12/2026 #65` · Android RES `3538220` / `35381905` · `versionCode 15`):\n\n- **72.526 chuỗi dịch** trong `VStringPool` (`gughsyehzo7jaeydu3kw.r`, `raw_base_package` `35381905`) kèm định dạng 27.274 dòng thoại cỡ chữ 130%, **3.139 chữ tĩnh UI** và 4 bộ font **UVN Vân** đồng nhất (`sdf_a00`/`sdf_b00` không lỗi dấu).\n- **46 prefab bố cục UI** chuẩn màn hình mobile (`default_package` `3538220`), tự tải bổ sung 5 gói mở rộng từ Yostar CDN cho máy dùng gói Cơ bản (Basic).\n- Giữ trọn tính năng tab **Ủng hộ (MoMo · VietQR Napas 247)** & **Bảng Lời cám ơn tự động**, giữ nguyên chữ ký số để cập nhật trực tiếp ngay trong ứng dụng, tự đồng bộ bản gốc chuẩn từ Yostar CDN khi game cập nhật đè và khôi phục gốc **31/31 tệp** đảo ngược 2 chiều an toàn.\n",
+      "resVersion": "3538220",
+      "apk": {
+        "name": "AzurPromilia-LocalADB-v1.2.0.apk",
+        "size": 69366813,
+        "downloadUrl": "https://github.com/Airbone2107/AzurPromiliaVietnameseTranslation/releases/download/v1.2.0/AzurPromilia-LocalADB-v1.2.0.apk",
+        "sha256": "94627dbce3ad8f965ec7573e4cebfb166163d7cf4fd124577cb1c6c9481076d2",
+        "downloadCount": 0,
+        "updatedAt": "2026-12-20T05:24:53Z"
+      },
+      "pack": {
+        "name": "AzurPromilia-Android-RES3538220.azurvh",
+        "size": 52651306,
+        "downloadUrl": "https://github.com/Airbone2107/AzurPromiliaVietnameseTranslation/releases/download/v1.2.0/AzurPromilia-Android-RES3538220.azurvh",
+        "sha256": "a4a61e52a5eb9c5ac65671a6761e63aae6b86ff99ca7e4abfd44d4369c7530e4",
+        "downloadCount": 0,
+        "updatedAt": "2026-12-20T05:24:52Z"
+      },
+      "totalDownloads": 0
+    },
     {
       "tag": "v1.1.1.15.1",
       "version": "1.1.1.15.1",
@@ -42,7 +68,7 @@
         "size": 69366957,
         "downloadUrl": "https://github.com/Airbone2107/AzurPromiliaVietnameseTranslation/releases/download/v1.1.1.15.1/AzurPromilia-LocalADB-v1.1.1.15.1.apk",
         "sha256": "a980e924e73a8b5ce434cf7beaa36c683c978c2b918926144f6af071cc56440e",
-        "downloadCount": 0,
+        "downloadCount": 51,
         "updatedAt": "2026-12-18T03:23:37Z"
       },
       "pack": {
@@ -50,10 +76,10 @@
         "size": 52651624,
         "downloadUrl": "https://github.com/Airbone2107/AzurPromiliaVietnameseTranslation/releases/download/v1.1.1.15.1/AzurPromilia-Android-RES3510736.azurvh",
         "sha256": "5cb684ab0246613aec25b47804745480a1cc9f49a7dc6404ff7c9dd306122595",
-        "downloadCount": 0,
+        "downloadCount": 17,
         "updatedAt": "2026-12-18T03:23:28Z"
       },
-      "totalDownloads": 0
+      "totalDownloads": 68
     },
     {
       "tag": "v1.1.1.15",
@@ -266,6 +292,15 @@
   ],
   "announcements": [
     {
+      "id": "AZUR-LOCAL-016",
+      "title": "Cập nhật Việt hoá v1.2.0 (RES 3538220 · 35381905)",
+      "date": "2026-12-20",
+      "body": "Đồng bộ trọn bộ bản dịch mới nhất từ Launcher PC v1.2.0 (18/12/2026 #65) cho bản cập nhật game Android mới nhất (default RES 3538220 · raw RES 35381905): 72.526 chuỗi thoại/nội dung (tự định dạng 27.274 dòng thoại 130%), 3.139 chữ tĩnh giao diện, 46 màn hình UI bố cục chuẩn mobile và 4 bộ font UVN Vân đầy đủ dấu tiếng Việt.\n\nCập nhật tương thích gói tài nguyên default_package 3538220 và raw_base_package 35381905 mới của Yostar, giữ trọn mục Ủng hộ (MoMo VietQR) & Bảng Lời cám ơn tự động, giữ nguyên chữ ký số để cập nhật trực tiếp ngay trong ứng dụng, tự đồng bộ tệp gốc chuẩn từ Yostar CDN khi game cập nhật đè hoặc thiếu gói mở rộng và khôi phục gốc 31/31 tệp đảo ngược 2 chiều an toàn.",
+      "platforms": [
+        "android"
+      ]
+    },
+    {
       "id": "AZUR-LOCAL-015",
       "title": "Mở khoá mục Ủng hộ & Bảng Lời cám ơn tự động (v1.1.1.15.1)",
       "date": "2026-12-18",
@@ -365,10 +400,10 @@
       ]
     }
   ],
-  "noticeVersion": "1.1.1.15.1",
+  "noticeVersion": "1.2.0",
   "official": {
     "gamePackage": "com.Yostar.AzurpromiliaJP",
     "clientVersion": "1.0.0",
-    "resourceVersion": "3510736"
+    "resourceVersion": "3538220"
   }
 }
